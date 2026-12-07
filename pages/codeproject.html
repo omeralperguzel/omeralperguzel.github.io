@@ -52,6 +52,115 @@
         transition: all 0.3s ease;
       }
       
+      .standard-card-layout {
+        display: grid;
+        height: 100%;
+      }
+
+      .standard-card-media {
+        display: grid;
+        place-items: center;
+        min-width: 0;
+        background: #101827;
+      }
+
+      .standard-card-frame {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+      }
+
+      .standard-card-frame a,
+      .standard-card-frame img {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .standard-card-frame img {
+        object-fit: contain;
+      }
+
+      .standard-card-frame .repository-icon {
+        padding: 20%;
+      }
+
+      .standard-card-body {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        padding: 14px 16px;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      #projectsContainer .project-card h3 {
+        margin-bottom: 4px;
+        font-size: 18px;
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+      }
+
+      .standard-card-date {
+        margin-bottom: 8px;
+        font-size: 12px;
+      }
+
+      .standard-card-footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px 12px;
+        margin-top: auto;
+        padding-top: 10px;
+      }
+
+      .standard-card-footer .tag {
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      html:not([data-theme="light"]) .standard-card-footer .tag.language {
+        color: white;
+      }
+
+      @media (max-width: 1199px) {
+        #projectsContainer .compact-project-card h3 {
+          font-size: 16px;
+        }
+
+        .compact-project-card .standard-card-description {
+          font-size: 13px;
+          line-height: 1.35;
+        }
+      }
+
+      @media (min-width: 768px) {
+        .standard-card-layout {
+          grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        }
+
+        .standard-card-frame {
+          aspect-ratio: 1;
+        }
+      }
+
+      @media (max-width: 767px) {
+        .filter-group > div:first-child {
+          font-size: 12px;
+          line-height: 1.4;
+        }
+
+        button.tag-filter {
+          min-height: 32px;
+          padding-inline: 10px;
+          font-size: 12px;
+          line-height: 1.3;
+        }
+      }
+
       /* Light theme adjustments */
       html[data-theme="light"] .tag-filter[data-tag="all"] {
         background-color: rgba(26, 32, 44, 0.8);
@@ -63,13 +172,17 @@
       
       /* Project Types Group (Accent color) */
       html[data-theme="light"] .tag-filter[data-tag="game"],
-      html[data-theme="light"] .tag-filter[data-tag="database"] {
+      html[data-theme="light"] .tag-filter[data-tag="database"],
+      html[data-theme="light"] .tag-filter[data-tag="ai"],
+      html[data-theme="light"] .tag-filter[data-tag="processor"] {
         background-color: rgba(56, 178, 172, 0.2);
         color: #2c7a7b;
         border: 1px solid rgba(56, 178, 172, 0.5);
       }
       html[data-theme="light"] .tag-filter[data-tag="game"]:hover,
-      html[data-theme="light"] .tag-filter[data-tag="database"]:hover {
+      html[data-theme="light"] .tag-filter[data-tag="database"]:hover,
+      html[data-theme="light"] .tag-filter[data-tag="ai"]:hover,
+      html[data-theme="light"] .tag-filter[data-tag="processor"]:hover {
         background-color: #38b2ac;
         color: white;
       }
@@ -91,7 +204,10 @@
       html[data-theme="light"] .tag-filter[data-tag="react"],
       html[data-theme="light"] .tag-filter[data-tag="java"],
       html[data-theme="light"] .tag-filter[data-tag="unity"],
-      html[data-theme="light"] .tag-filter[data-tag="godot"] {
+      html[data-theme="light"] .tag-filter[data-tag="godot"],
+      html[data-theme="light"] .tag-filter[data-tag="python"],
+      html[data-theme="light"] .tag-filter[data-tag="systemverilog"],
+      html[data-theme="light"] .tag-filter[data-tag="nodejs"] {
         background-color: rgba(237, 137, 54, 0.2);
         color: #c05621;
         border: 1px solid rgba(237, 137, 54, 0.5);
@@ -99,7 +215,10 @@
       html[data-theme="light"] .tag-filter[data-tag="react"]:hover,
       html[data-theme="light"] .tag-filter[data-tag="java"]:hover,
       html[data-theme="light"] .tag-filter[data-tag="unity"]:hover,
-      html[data-theme="light"] .tag-filter[data-tag="godot"]:hover {
+      html[data-theme="light"] .tag-filter[data-tag="godot"]:hover,
+      html[data-theme="light"] .tag-filter[data-tag="python"]:hover,
+      html[data-theme="light"] .tag-filter[data-tag="systemverilog"]:hover,
+      html[data-theme="light"] .tag-filter[data-tag="nodejs"]:hover {
         background-color: #ed8936;
         color: white;
       }
@@ -136,74 +255,61 @@
         color: #1A202C;
       }
 
-      /* Add rounded corners to SmartSubway images */
-      .smartsubway-image {
-        border-radius: 8px;
-        height: 100%;
-        object-fit: cover;
-        cursor: pointer;
-        transition: transform 0.2s ease;
+      .featured-project-title {
+        font-size: 24px;
+        line-height: 1.2;
       }
 
-      .smartsubway-image:hover {
-        transform: scale(1.03);
-      }
-      
-      /* Image container for consistent height */
-      .image-container {
-        height: 200px;
-        overflow: hidden;
-        border-radius: 8px;
-      }
-
-      /* YouTube video container */
-      .video-container {
-        position: relative;
-        overflow: hidden;
-        width: 100%;
-        padding-top: 56.25%; /* 16:9 Aspect Ratio */
-        border-radius: 8px;
-      }
-
-      .video-container iframe {
-        position: absolute;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        right: 0;
-        width: 100%;
-        height: 100%;
-        border-radius: 8px;
-      }
-
-      /* Style for centered images in component view */
-      .centered-image {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-      }
-      
-      /* Individual SmartSubway component cards that appear when filtering */
-      .smartsubway-component {
-        display: none; /* Hidden by default */
-      }
-
-      /* Added: Padding for media content and 10% smaller size */
       .smartsubway-media-container {
-        width: 90%; /* 10% smaller */
-        margin: 0 auto;
+        width: 90%;
+        margin-inline: auto;
         padding: 12px;
       }
 
-      .smartsubway-gallery {
-        padding: 8px;
+      .featured-project-media,
+      .smartsubway-image-frame {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+        border-radius: 8px;
+        background: #101827;
       }
 
-      /* Media item with padding */
-      .media-item {
-        padding: 6px;
+      .featured-project-media :is(img, iframe),
+      .smartsubway-image-frame img {
+        display: block;
+        width: 100%;
         height: 100%;
+        object-fit: contain;
+      }
+
+      .featured-project .tag {
+        font-size: 12px;
+        line-height: 1.4;
+      }
+
+      .smartsubway-image-frame {
+        position: relative;
+      }
+
+      .smartsubway-image-frame .media-caption {
+        position: absolute;
+        inset: auto auto 0 0;
+        padding: 3px 6px;
+        border-top-right-radius: 6px;
+        background: rgba(16, 24, 39, 0.9);
+        color: white;
+        font-size: 11px;
+        line-height: 1.25;
+      }
+
+      #projectsContainer {
+        scroll-margin-top: 80px;
+      }
+
+      .filter-only-project {
+        display: none;
       }
 
       /* Square container for filtered view */
@@ -356,6 +462,8 @@
                     <div class="flex gap-2 flex-wrap justify-center">
                       <button class="tag-filter px-3 py-1 rounded-full bg-accent/30 hover:bg-accent text-accent hover:text-dark text-sm transition-colors duration-300 font-medium" data-tag="game">Oyun</button>
                       <button class="tag-filter px-3 py-1 rounded-full bg-accent/30 hover:bg-accent text-accent hover:text-dark text-sm transition-colors duration-300 font-medium" data-tag="database">Database</button>
+                      <button class="tag-filter px-3 py-1 rounded-full bg-accent/30 hover:bg-accent text-accent hover:text-dark text-sm transition-colors duration-300 font-medium" data-tag="ai">Yapay Zeka</button>
+                      <button class="tag-filter px-3 py-1 rounded-full bg-accent/30 hover:bg-accent text-accent hover:text-dark text-sm transition-colors duration-300 font-medium" data-tag="processor">İşlemci Tasarımı</button>
                     </div>
                   </div>
                   
@@ -376,63 +484,46 @@
                       <button class="tag-filter px-3 py-1 rounded-full bg-orange/30 hover:bg-orange text-orange hover:text-dark text-sm transition-colors duration-300 font-medium" data-tag="java">Java</button>
                       <button class="tag-filter px-3 py-1 rounded-full bg-orange/30 hover:bg-orange text-orange hover:text-dark text-sm transition-colors duration-300 font-medium" data-tag="unity">Unity</button>
                       <button class="tag-filter px-3 py-1 rounded-full bg-orange/30 hover:bg-orange text-orange hover:text-dark text-sm transition-colors duration-300 font-medium" data-tag="godot">Godot</button>
+                      <button class="tag-filter px-3 py-1 rounded-full bg-orange/30 hover:bg-orange text-orange hover:text-dark text-sm transition-colors duration-300 font-medium" data-tag="python">Python</button>
+                      <button class="tag-filter px-3 py-1 rounded-full bg-orange/30 hover:bg-orange text-orange hover:text-dark text-sm transition-colors duration-300 font-medium" data-tag="systemverilog">SystemVerilog</button>
+                      <button class="tag-filter px-3 py-1 rounded-full bg-orange/30 hover:bg-orange text-orange hover:text-dark text-sm transition-colors duration-300 font-medium" data-tag="nodejs">Node.js</button>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
             
-            <!-- Featured Project Section - SmartSubway -->
-            <div data-aos="fade-up" class="mb-16 featured-project" id="featuredSmartSubway">
-              <h3 class="text-2xl font-bold mb-6 text-center text-primary">
-                <span class="relative inline-block">
-                  <span class="absolute inset-x-0 bottom-0 h-1 bg-primary/50"></span>
-                  <span class="relative">Öne Çıkan Proje</span>
-                </span>
-              </h3>
-              
-              <div class="project-card bg-dark/40 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-primary/30 transition-all duration-300 border border-primary/30" data-tags="web mobile unity react ai-ml">
+            <section id="featuredProjects" class="mb-16" aria-labelledby="featured-projects-heading">
+              <h3 id="featured-projects-heading" class="mb-6 text-center text-[20px] leading-snug font-bold text-primary">Öne Çıkan Projeler</h3>
+
+              <article id="featuredSmartSubway" class="project-card featured-project mb-8 bg-dark/40 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-primary/30 transition-all duration-300 border border-primary/30" data-tags="web mobile unity react ai nodejs" aria-labelledby="smartsubway-title">
                 <div class="grid grid-cols-1 lg:grid-cols-5 gap-0">
-                  <!-- Project Image Gallery - New Layout with Larger Video on Top -->
                   <div class="lg:col-span-2 h-full flex items-center">
                     <div class="smartsubway-media-container">
-                      <div class="grid grid-cols-1 gap-2">
-                        <!-- YouTube Video -->
-                        <div class="media-item">
-                          <div class="video-container">
-                            <iframe width="914" height="514" src="https://www.youtube.com/embed/vKDlwE1DJpY" title="SmartSubway - TEDÜ Sunum Videosu" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope: picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="rounded-lg"></iframe>
-                          </div>
-                        </div>
-                        
-                        <!-- Three smaller images below in a row -->
-                        <div class="grid grid-cols-3 gap-2 h-40 smartsubway-gallery">
-                          <div class="media-item relative overflow-hidden">
-                            <a href="../codeproject/smartsubway/adminpanel-screenshot-1.png" class="glightbox" data-gallery="gallery-smartsubway">
-                              <img src="../codeproject/smartsubway/adminpanel-screenshot-1.png" alt="SmartSubway Admin Panel" class="w-full h-full object-cover rounded-lg smartsubway-image">
-                              <div class="absolute bottom-0 left-0 bg-dark/80 text-xs px-2 py-1 rounded-br-lg">Admin Panel</div>
-                            </a>
-                          </div>
-                          <div class="media-item relative overflow-hidden">
-                            <a href="../codeproject/smartsubway/mobile-screenshot-1.jpg" class="glightbox" data-gallery="gallery-smartsubway">
-                              <img src="../codeproject/smartsubway/mobile-screenshot-1.jpg" alt="SmartSubway Mobile App" class="w-full h-full object-cover rounded-lg smartsubway-image">
-                              <div class="absolute bottom-0 left-0 bg-dark/80 text-xs px-2 py-1 rounded-br-lg">Mobil Uygulama</div>
-                            </a>
-                          </div>
-                          <div class="media-item relative overflow-hidden">
-                            <a href="../codeproject/smartsubway/yolo-detection-1.png" class="glightbox" data-gallery="gallery-smartsubway">
-                              <img src="../codeproject/smartsubway/yolo-detection-1.png" alt="SmartSubway YOLO Implementation" class="w-full h-full object-cover rounded-lg smartsubway-image">
-                              <div class="absolute bottom-0 left-0 bg-dark/80 text-xs px-2 py-1 rounded-br-lg">YOLO Analizi</div>
-                            </a>
-                          </div>
-                        </div>
+                      <div class="featured-project-media">
+                        <iframe width="914" height="514" src="https://www.youtube.com/embed/vKDlwE1DJpY" title="SmartSubway - TEDÜ Sunum Videosu" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope: picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="rounded-lg"></iframe>
+                      </div>
+                      <div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3 smartsubway-gallery" role="group" aria-label="SmartSubway ekran görüntüleri">
+                        <a href="../codeproject/smartsubway/adminpanel-screenshot-1.png" class="glightbox smartsubway-image-frame" data-gallery="gallery-smartsubway">
+                          <img src="../codeproject/smartsubway/adminpanel-screenshot-1.png" alt="SmartSubway Admin Panel" loading="lazy">
+                          <span class="media-caption">Admin Panel</span>
+                        </a>
+                        <a href="../codeproject/smartsubway/mobile-screenshot-1.jpg" class="glightbox smartsubway-image-frame" data-gallery="gallery-smartsubway">
+                          <img src="../codeproject/smartsubway/mobile-screenshot-1.jpg" alt="SmartSubway Mobile App" loading="lazy">
+                          <span class="media-caption">Mobil Uygulama</span>
+                        </a>
+                        <a href="../codeproject/smartsubway/yolo-detection-1.png" class="glightbox smartsubway-image-frame" data-gallery="gallery-smartsubway">
+                          <img src="../codeproject/smartsubway/yolo-detection-1.png" alt="SmartSubway YOLO Implementation" loading="lazy">
+                          <span class="media-caption">YOLO Analizi</span>
+                        </a>
                       </div>
                     </div>
                   </div>
-                  
+
                   <!-- Project Description - 3 Columns on Large Screens -->
                   <div class="lg:col-span-3 p-6 flex flex-col">
                     <div class="flex justify-between items-start mb-4">
-                      <h3 class="text-2xl md:text-3xl font-bold text-primary">SmartSubway</h3>
+                      <h4 id="smartsubway-title" class="text-2xl md:text-3xl font-bold text-primary">SmartSubway</h4>
                       <div class="flex items-center text-xs text-gray-300 border border-gray-700 rounded-full px-3 py-1 bg-dark/50">
                         <span>CMPE 492</span>
                         <span class="mx-2">•</span>
@@ -441,11 +532,11 @@
                     </div>
                     
                     <p class="mb-4">
-                      <span class="font-semibold text-accent">Akıllı Metro Sistemleri için Kapsamlı Çözüm.</span> SmartSubway, geleneksel metro sistemlerini gerçek zamanlı veri analizi ve yapay zeka kullanarak daha verimli hale getiren bir projedir. YOLO algoritması ile kalabalık yoğunluğunu analiz ederek hem yolcu deneyimini hem de operasyonel verimliliği artırmayı hedefler.
+                      TEDÜ’deki bitirme projem SmartSubway’de, İBB Açık Erişim’de yayımlanan Metro İstanbul, İETT ve BELBİM verilerini kullanarak bir metro simülasyonu ve yönetim sistemi geliştirdik.
                     </p>
                     
                     <div class="mb-4">
-                      <h4 class="text-lg font-semibold mb-2 text-accent">Proje Bileşenleri:</h4>
+                      <h5 class="text-lg font-semibold mb-2 text-accent">Proje Bileşenleri:</h5>
                       <ul class="space-y-2">
                         <li class="flex items-start">
                           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 text-primary flex-shrink-0 mt-1" viewBox="0 0 20 20" fill="currentColor">
@@ -483,7 +574,7 @@
                     </div>
                     
                     <div class="mb-4">
-                      <h4 class="text-lg font-semibold mb-2 text-accent">Proje Rolüm:</h4>
+                      <h5 class="text-lg font-semibold mb-2 text-accent">Proje Rolüm:</h5>
                       <p>Bu projede <strong class="text-primary">takım lideri</strong> olarak görev aldım ve projenin her aşamasında aktif rol oynadım:</p>
                       <ul class="list-disc pl-5 mt-2 space-y-1">
                         <li>Admin panelinin tüm geliştirme sürecinde aktif çalışma</li>
@@ -495,10 +586,11 @@
                     
                     <div class="mt-auto">
                       <div class="mb-3">
-                        <h4 class="text-lg font-semibold mb-2 text-accent">Kullanılan Teknolojiler:</h4>
+                        <h5 class="text-lg font-semibold mb-2 text-accent">Kullanılan Teknolojiler:</h5>
                         <div class="flex flex-wrap gap-2">
                           <span class="bg-dark/50 text-primary border border-primary/30 px-2 py-1 rounded-md text-xs">React</span>
                           <span class="bg-dark/50 text-primary border border-primary/30 px-2 py-1 rounded-md text-xs">React Native</span>
+                          <span class="bg-dark/50 text-primary border border-primary/30 px-2 py-1 rounded-md text-xs">Node.js</span>
                           <span class="bg-dark/50 text-primary border border-primary/30 px-2 py-1 rounded-md text-xs">Unity 6</span>
                           <span class="bg-dark/50 text-primary border border-primary/30 px-2 py-1 rounded-md text-xs">Blender</span>
                           <span class="bg-dark/50 text-primary border border-primary/30 px-2 py-1 rounded-md text-xs">YOLO</span>
@@ -510,7 +602,7 @@
                       
                       <div class="flex justify-between items-center">
                         <div class="flex gap-3">
-                          <a href="https://eo.wtf/CMPE491Website/" target="_blank" class="inline-block text-accent hover:text-white transition-colors duration-300">
+                          <a href="https://eo.gl/CMPE491Website/" target="_blank" class="inline-block text-accent hover:text-white transition-colors duration-300">
                             <span class="flex items-center">
                               <span>Proje Web Sitesi</span>
                               <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -540,29 +632,52 @@
                     </div>
                   </div>
                 </div>
+              </article>
+
+              <div id="featuredNationalPulse" class="featured-project">
+                <article class="rounded-xl border border-primary/30 bg-dark/40 backdrop-blur-md p-5 sm:p-8 shadow-lg" aria-labelledby="national-pulse-title">
+                  <div class="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                    <h4 id="national-pulse-title" class="featured-project-title font-bold text-primary">National Pulse</h4>
+                    <p class="text-[12px] leading-snug">Ocak 2026</p>
+                  </div>
+                  <div class="grid grid-cols-1 items-start gap-6 md:grid-cols-2">
+                    <figure>
+                      <a href="../codeproject/NationalPulseTreemap.png" class="glightbox featured-project-media">
+                        <img src="../codeproject/NationalPulseTreemap.png" width="960" height="640" alt="GDELT haber temalarının IPTC çatışma, savaş ve barış kategorisindeki dağılımını gösteren alan grafiği" loading="lazy">
+                      </a>
+                      <figcaption class="mt-2 text-[12px] leading-snug">GDELT temalarının IPTC konu eşlemesinden bir örnek</figcaption>
+                    </figure>
+                    <div>
+                      <p class="mb-4">CMPE 490 kapsamında başlayan National Pulse’u Hacettepe Üniversitesi’nde CMP 711 Doğal Dil İşleme dersi için dönem projesi olarak geliştirmeye devam ediyoruz. Çok dilli haberlerdeki konu bazlı duygu sinyallerinin ülkelerin yaşam memnuniyeti puanlarını tahmin etmeye katkısını araştırıyoruz. Ara aşamada, 11 dil grubundan 300 haberin başlık ve açıklamalarında IPTC konu eşleştirmesini ve genel duygu puanlamasını denedik. Ülke bazlı doğrulama ve ileriye dönük tahmin, sonraki aşamalar.</p>
+                      <div class="mb-4 flex flex-wrap gap-2">
+                        <span class="tag project-type px-3 py-1 rounded-full bg-accent text-dark font-medium">Yapay Zeka</span>
+                        <span class="tag language px-3 py-1 rounded-full bg-secondary text-white font-medium">Python</span>
+                      </div>
+                      <a href="#projectsContainer" id="national-pulse-repo-link" class="text-accent hover:text-white transition-colors duration-300">Kaynak Depoları</a>
+                    </div>
+                  </div>
+                </article>
               </div>
-            </div>
-            
-            <!-- Main projects grid with proper alignment -->
+            </section>
+
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="projectsContainer">
-              <!-- SmartSubway Component Cards (moved inside the grid) -->
-              <!-- Admin Panel Component -->
-              <div data-aos="fade-up" class="project-card smartsubway-component bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="web react">
-                <div class="flex flex-col md:flex-row h-full relative">
-                  <div class="md:w-2/5 h-full">
-                    <div class="h-full">
+              <!-- SmartSubway bileşenleri -->
+              <div data-aos="fade-up" class="project-card filter-only-project smartsubway-component bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="web react nodejs">
+                <div class="standard-card-layout">
+                  <div class="standard-card-media">
+                    <div class="standard-card-frame">
                       <a href="../codeproject/SmartSubwaySQ1.png" class="glightbox" data-gallery="gallery-smartsubway-components">
-                        <img src="../codeproject/SmartSubwaySQ1.png" alt="SmartSubway" class="w-full h-full object-cover">
+                        <img src="../codeproject/SmartSubwaySQ1.png" alt="SmartSubway" loading="lazy">
                       </a>
                     </div>
                   </div>
-                  <div class="md:w-3/5 p-6 flex flex-col">
-                    <h3 class="text-2xl font-bold mb-2 text-accent">SmartSubway: Admin Paneli</h3>
-                    <p class="text-sm text-gray-300 mb-4">2024-2025</p>
-                    <p>Metro operatörlerine yönelik gerçek zamanlı izleme, kaynak yönetimi ve güvenlik kontrolleri sağlayan web arayüzü. React ve Leaflet.js kullanılarak geliştirildi.</p>
+                  <div class="standard-card-body">
+                    <h3 class="font-bold text-accent">SmartSubway: Admin Paneli</h3>
+                    <p class="standard-card-date text-gray-300">2024-2025</p>
+                    <p>Metro operatörlerine yönelik gerçek zamanlı izleme, kaynak yönetimi ve güvenlik kontrolleri sağlayan web arayüzü. React ve Leaflet.js ile geliştirildi ve ortak Node.js arka ucuna bağlandı.</p>
                     
-                    <div class="mt-auto flex justify-between items-center">
-                      <a href="https://eo.wtf/CMPE491Website/" target="_blank" class="inline-block text-accent hover:text-white transition-colors duration-300">
+                    <div class="standard-card-footer">
+                      <a href="https://eo.gl/CMPE491Website/" target="_blank" class="inline-block text-accent hover:text-white transition-colors duration-300">
                         <span class="flex items-center">
                           <span>Proje Web Sitesi</span>
                           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -571,9 +686,10 @@
                         </span>
                       </a>
                       
-                      <div class="flex flex-wrap gap-1.5 justify-end">
+                      <div class="flex flex-wrap gap-1.5">
                         <span class="tag platform px-3 py-1 rounded-full bg-primary text-white text-xs font-medium shadow-sm">Web</span>
                         <span class="tag language px-3 py-1 rounded-full bg-orange text-dark text-xs font-medium shadow-sm">React</span>
+                        <span class="tag language px-3 py-1 rounded-full bg-secondary text-white text-xs font-medium shadow-sm">Node.js</span>
                       </div>
                     </div>
                   </div>
@@ -581,22 +697,22 @@
               </div>
               
               <!-- Mobile App Component -->
-              <div data-aos="fade-up" class="project-card smartsubway-component bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="mobile react">
-                <div class="flex flex-col md:flex-row h-full relative">
-                  <div class="md:w-2/5 h-full">
-                    <div class="h-full">
+              <div data-aos="fade-up" class="project-card filter-only-project smartsubway-component bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="mobile react nodejs">
+                <div class="standard-card-layout">
+                  <div class="standard-card-media">
+                    <div class="standard-card-frame">
                       <a href="../codeproject/SmartSubwaySQ1.png" class="glightbox" data-gallery="gallery-smartsubway-components">
-                        <img src="../codeproject/SmartSubwaySQ1.png" alt="SmartSubway" class="w-full h-full object-cover">
+                        <img src="../codeproject/SmartSubwaySQ1.png" alt="SmartSubway" loading="lazy">
                       </a>
                     </div>
                   </div>
-                  <div class="md:w-3/5 p-6 flex flex-col">
-                    <h3 class="text-2xl font-bold mb-2 text-accent">SmartSubway: Mobil Uygulama</h3>
-                    <p class="text-sm text-gray-300 mb-4">2024-2025</p>
-                    <p>Yolcular için kalabalık yoğunluğuna göre optimum rota önerileri ve gerçek zamanlı bilgilendirme sağlayan React Native tabanlı mobil uygulama.</p>
+                  <div class="standard-card-body">
+                    <h3 class="font-bold text-accent">SmartSubway: Mobil Uygulama</h3>
+                    <p class="standard-card-date text-gray-300">2024-2025</p>
+                    <p>Yolculara yoğunluğa göre rota önerileri ve anlık bilgi sunan mobil uygulama. React Native arayüzü, ortak Node.js arka ucuna bağlanıyor.</p>
                     
-                    <div class="mt-auto flex justify-between items-center">
-                      <a href="https://eo.wtf/CMPE491Website/" target="_blank" class="inline-block text-accent hover:text-white transition-colors duration-300">
+                    <div class="standard-card-footer">
+                      <a href="https://eo.gl/CMPE491Website/" target="_blank" class="inline-block text-accent hover:text-white transition-colors duration-300">
                         <span class="flex items-center">
                           <span>Proje Web Sitesi</span>
                           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -605,9 +721,10 @@
                         </span>
                       </a>
                       
-                      <div class="flex flex-wrap gap-1.5 justify-end">
+                      <div class="flex flex-wrap gap-1.5">
                         <span class="tag platform px-3 py-1 rounded-full bg-primary text-white text-xs font-medium shadow-sm">Mobil</span>
                         <span class="tag language px-3 py-1 rounded-full bg-orange text-dark text-xs font-medium shadow-sm">React</span>
+                        <span class="tag language px-3 py-1 rounded-full bg-secondary text-white text-xs font-medium shadow-sm">Node.js</span>
                       </div>
                     </div>
                   </div>
@@ -615,21 +732,21 @@
               </div>
               
               <!-- Unity Simulation Component -->
-              <div data-aos="fade-up" class="project-card smartsubway-component bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="unity">
-                <div class="flex flex-col md:flex-row h-full relative">
-                  <div class="md:w-2/5 h-full">
-                    <div class="h-full">
+              <div data-aos="fade-up" class="project-card filter-only-project smartsubway-component bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="unity">
+                <div class="standard-card-layout">
+                  <div class="standard-card-media">
+                    <div class="standard-card-frame">
                       <a href="../codeproject/SmartSubwaySQ1.png" class="glightbox" data-gallery="gallery-smartsubway-components">
-                        <img src="../codeproject/SmartSubwaySQ1.png" alt="SmartSubway" class="w-full h-full object-cover">
+                        <img src="../codeproject/SmartSubwaySQ1.png" alt="SmartSubway" loading="lazy">
                       </a>
                     </div>
                   </div>
-                  <div class="md:w-3/5 p-6 flex flex-col">
-                    <h3 class="text-2xl font-bold mb-2 text-accent">SmartSubway: Unity Simülasyonu</h3>
-                    <p class="text-sm text-gray-300 mb-4">2024-2025</p>
+                  <div class="standard-card-body">
+                    <h3 class="font-bold text-accent">SmartSubway: Unity Simülasyonu</h3>
+                    <p class="standard-card-date text-gray-300">2024-2025</p>
                     <p>AI modellerini test etmek için Unity 6 ile geliştirilmiş, gerçekçi yolcu akışları ve tren operasyonlarını simüle eden 3D ortam.</p>
                     
-                    <div class="mt-auto flex justify-between items-center">
+                    <div class="standard-card-footer">
                       <a href="https://youtu.be/vKDlwE1DJpY" target="_blank" class="inline-block text-accent hover:text-white transition-colors duration-300">
                         <span class="flex items-center">
                           <span>YouTube'da İzle</span>
@@ -640,7 +757,7 @@
                         </span>
                       </a>
                       
-                      <div class="flex flex-wrap gap-1.5 justify-end">
+                      <div class="flex flex-wrap gap-1.5">
                         <span class="tag language px-3 py-1 rounded-full bg-orange text-dark text-xs font-medium shadow-sm">Unity</span>
                       </div>
                     </div>
@@ -648,23 +765,67 @@
                 </div>
               </div>
               
+              <article data-aos="fade-up" class="project-card filter-only-project national-pulse-repository bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="ai python">
+                <div class="standard-card-layout">
+                  <div class="standard-card-media">
+                    <div class="standard-card-frame">
+                      <img src="../contacts/icons8-github-480.png" width="480" height="480" alt="" class="repository-icon" loading="lazy">
+                    </div>
+                  </div>
+                  <div class="standard-card-body">
+                    <h3 class="font-bold text-accent">GDELT-IPTC-Mapper</h3>
+                    <p class="standard-card-date text-gray-300">Aralık 2025</p>
+                    <p>Haber temalarını IPTC konu başlıklarına eşleyen ve dağılımlarını görselleştiren Python aracı.</p>
+                    <div class="standard-card-footer">
+                      <a href="https://github.com/omeralperguzel/GDELT-IPTC-Mapper" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-white transition-colors duration-300">GitHub'da İncele</a>
+                      <div class="flex flex-wrap gap-1.5">
+                        <span class="tag project-type px-3 py-1 rounded-full bg-accent text-dark font-medium">Yapay Zeka</span>
+                        <span class="tag language px-3 py-1 rounded-full bg-secondary text-white font-medium">Python</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article data-aos="fade-up" class="project-card filter-only-project national-pulse-repository bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="ai python">
+                <div class="standard-card-layout">
+                  <div class="standard-card-media">
+                    <div class="standard-card-frame">
+                      <img src="../contacts/icons8-github-480.png" width="480" height="480" alt="" class="repository-icon" loading="lazy">
+                    </div>
+                  </div>
+                  <div class="standard-card-body">
+                    <h3 class="font-bold text-accent">GDP-WHI-CorrelationAnalyzer</h3>
+                    <p class="standard-card-date text-gray-300">Aralık 2025</p>
+                    <p>Gelir ve yaşam memnuniyeti verilerini karşılaştıran, korelasyon ve ülke kümeleri üreten analiz aracı.</p>
+                    <div class="standard-card-footer">
+                      <a href="https://github.com/omeralperguzel/GDP-WHI-CorrelationAnalyzer" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-white transition-colors duration-300">GitHub'da İncele</a>
+                      <div class="flex flex-wrap gap-1.5">
+                        <span class="tag project-type px-3 py-1 rounded-full bg-accent text-dark font-medium">Yapay Zeka</span>
+                        <span class="tag language px-3 py-1 rounded-full bg-secondary text-white font-medium">Python</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
               <!-- Gemini LLM Component -->
-              <div data-aos="fade-up" class="project-card smartsubway-component bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="ai-ml">
-                <div class="flex flex-col md:flex-row h-full relative">
-                  <div class="md:w-2/5 h-full">
-                    <div class="h-full">
+              <div data-aos="fade-up" class="project-card filter-only-project smartsubway-component bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="ai python">
+                <div class="standard-card-layout">
+                  <div class="standard-card-media">
+                    <div class="standard-card-frame">
                       <a href="../codeproject/SmartSubwaySQ1.png" class="glightbox" data-gallery="gallery-smartsubway-components">
-                        <img src="../codeproject/SmartSubwaySQ1.png" alt="SmartSubway" class="w-full h-full object-cover">
+                        <img src="../codeproject/SmartSubwaySQ1.png" alt="SmartSubway" loading="lazy">
                       </a>
                     </div>
                   </div>
-                  <div class="md:w-3/5 p-6 flex flex-col">
-                    <h3 class="text-2xl font-bold mb-2 text-accent">SmartSubway: Gemini LLM</h3>
-                    <p class="text-sm text-gray-300 mb-4">2024-2025</p>
+                  <div class="standard-card-body">
+                    <h3 class="font-bold text-accent">SmartSubway: Gemini LLM</h3>
+                    <p class="standard-card-date text-gray-300">2024-2025</p>
                     <p>YOLO tarafından tespit edilen kalabalık yoğunluğu verileri ve diğer sistem verilerini kullanarak akıllı karar verme ve optimizasyon önerileri sağlayan Gemini LLM entegrasyonu.</p>
                     
-                    <div class="mt-auto flex justify-between items-center">
-                      <a href="https://eo.wtf/CMPE491Website/" target="_blank" class="inline-block text-accent hover:text-white transition-colors duration-300">
+                    <div class="standard-card-footer">
+                      <a href="https://eo.gl/CMPE491Website/" target="_blank" class="inline-block text-accent hover:text-white transition-colors duration-300">
                         <span class="flex items-center">
                           <span>Proje Web Sitesi</span>
                           <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -673,28 +834,104 @@
                         </span>
                       </a>
                       
-                      <div class="flex flex-wrap gap-1.5 justify-end">
-                        <span class="tag language px-3 py-1 rounded-full bg-orange text-dark text-xs font-medium shadow-sm">AI/ML</span>
+                      <div class="flex flex-wrap gap-1.5">
+                        <span class="tag project-type px-3 py-1 rounded-full bg-accent text-dark font-medium">Yapay Zeka</span>
+                        <span class="tag language px-3 py-1 rounded-full bg-secondary text-white font-medium">Python</span>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Project -1 -->
-              <div data-aos="fade-up" class="project-card bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="game godot">
-                <div class="flex flex-col md:flex-row h-full relative">
-                  <div class="md:w-2/5 h-full">
-                    <div class="h-full">
-                      <img src="../codeproject/TutsakIsigiArarkenSQ1.png" alt="Tutsak: Işığı Ararken" class="w-full h-full object-cover">
+              <article data-aos="fade-up" class="project-card bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="processor systemverilog">
+                <div class="standard-card-layout">
+                  <div class="standard-card-media">
+                    <div class="standard-card-frame">
+                      <img src="../codeproject/SimpleMIPSSimulation.png" width="960" height="640" alt="SimpleMIPS işlemcisinin Icarus Verilog benzetim çıktısı">
                     </div>
                   </div>
-                  <div class="md:w-3/5 p-6 flex flex-col">
-                    <h3 class="text-2xl font-bold mb-2 text-accent">Tutsak: Işığı Ararken</h3>
-                    <p class="text-sm text-gray-300 mb-4">Şubat 2025</p>
+                  <div class="standard-card-body">
+                    <h3 class="font-bold text-accent">SimpleMIPS</h3>
+                    <p class="standard-card-date text-gray-300">Haziran 2026</p>
+                    <p>SystemVerilog ile tasarladığım 32 bit, tek çevrimli MIPS işlemcisi. İki yollu kümeli ilişkisel veri önbelleği, önbellek kaçırmalarında işlemciyi bekleten bir durum makinesi ve bellek erişimlerini izleyen donanım sayaçları içeriyor.</p>
+                    <div class="standard-card-footer">
+                      <a href="https://github.com/omeralperguzel/SimpleMIPS-CHIP" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-white transition-colors duration-300">GitHub'da İncele</a>
+                      <div class="flex flex-wrap gap-1.5">
+                        <span class="tag project-type px-3 py-1 rounded-full bg-accent text-dark text-xs font-medium shadow-sm">İşlemci Tasarımı</span>
+                        <span class="tag language px-3 py-1 rounded-full bg-secondary text-white text-xs font-medium shadow-sm">SystemVerilog</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article data-aos="fade-up" class="project-card bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="web react nodejs">
+                <div class="standard-card-layout">
+                  <div class="standard-card-media">
+                    <div class="standard-card-frame">
+                      <img src="../codeproject/RaviolliUSchedulerDemo.png" width="881" height="802" alt="RaviolliUScheduler ile oluşturulan haftalık ders programı" loading="lazy">
+                    </div>
+                  </div>
+                  <div class="standard-card-body">
+                    <h3 class="font-bold text-accent">RaviolliUScheduler</h3>
+                    <p class="standard-card-date text-gray-300">Eylül 2025</p>
+                    <p>Excel'den üniversite ders ve şube bilgilerini alıp çakışmasız haftalık program seçenekleri üreten web uygulaması. Ders alternatiflerini ve uygun saatleri belirleyip sonuçları filtreleyebiliyorsunuz. React arayüzü, Node.js ve Express ile geliştirilen bir API kullanıyor.</p>
+                    <div class="standard-card-footer">
+                      <a href="https://github.com/omeralperguzel/RaviolliUScheduler" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-white transition-colors duration-300">GitHub'da İncele</a>
+                      <div class="flex flex-wrap gap-1.5">
+                        <span class="tag platform px-3 py-1 rounded-full bg-primary text-white text-xs font-medium shadow-sm">Web</span>
+                        <span class="tag language px-3 py-1 rounded-full bg-secondary text-white text-xs font-medium shadow-sm">React</span>
+                        <span class="tag language px-3 py-1 rounded-full bg-secondary text-white text-xs font-medium shadow-sm">Node.js</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article data-aos="fade-up" class="project-card bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="game godot game-jam">
+                <div class="standard-card-layout">
+                  <div class="standard-card-media">
+                    <div class="standard-card-frame">
+                      <img src="../codeproject/FlashFreezeCover.png" width="315" height="250" alt="Flash Freeze kapağında bir penguen ve piksel çizimleri" loading="lazy">
+                    </div>
+                  </div>
+                  <div class="standard-card-body">
+                    <h3 class="font-bold text-accent">Flash Freeze</h3>
+                    <p class="standard-card-date text-gray-300">Mart 2026</p>
+                    <p>Mini Jame Gam #52 için geliştirdiğimiz, bir penguenin çevresini dondurarak balığa ulaşmaya çalıştığı bulmaca oyunu. Oyunun çizimlerini yaptım ve menüsünü Godot’ta kodladım.</p>
+                    <div class="standard-card-footer">
+                      <a href="https://serbeii.itch.io/flash-freeze" target="_blank" rel="noopener noreferrer" class="inline-block text-accent hover:text-white transition-colors duration-300">
+                        <span class="flex items-center">
+                          <span>itch.io'da İncele</span>
+                          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                          </svg>
+                        </span>
+                      </a>
+                      <div class="flex flex-wrap gap-1.5">
+                        <span class="tag project-type px-3 py-1 rounded-full bg-accent text-dark text-xs font-medium shadow-sm">Oyun</span>
+                        <span class="tag language px-3 py-1 rounded-full bg-secondary text-white text-xs font-medium shadow-sm">Godot</span>
+                        <span class="tag project-type px-3 py-1 rounded-full bg-accent text-dark text-xs font-medium shadow-sm">Game Jam</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Project -1 -->
+              <div data-aos="fade-up" class="project-card bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="game godot">
+                <div class="standard-card-layout">
+                  <div class="standard-card-media">
+                    <div class="standard-card-frame">
+                      <img src="../codeproject/TutsakIsigiArarkenSQ1.png" alt="Tutsak: Işığı Ararken" loading="lazy">
+                    </div>
+                  </div>
+                  <div class="standard-card-body">
+                    <h3 class="font-bold text-accent">Tutsak: Işığı Ararken</h3>
+                    <p class="standard-card-date text-gray-300">Şubat 2025</p>
                     <p>TEDUJAM 2025 için yapılmış, ışık temalı mikro oyunlar oynayarak ana karakterin tutsaklıktan kurtarılmaya çalışıldığı bir oyun.</p>
                     
-                    <div class="mt-auto flex justify-between items-center">
+                    <div class="standard-card-footer">
                       <a href="https://serbeii.itch.io/tutsak-i-ararken" target="_blank" class="inline-block text-accent hover:text-white transition-colors duration-300">
                         <span class="flex items-center">
                           <span>itch.io'da İncele</span>
@@ -704,8 +941,7 @@
                         </span>
                       </a>
                       
-                      <!-- Tag container now positioned at bottom right -->
-                      <div class="flex flex-wrap gap-1.5 justify-end">
+                      <div class="flex flex-wrap gap-1.5">
                         <span class="tag project-type px-3 py-1 rounded-full bg-accent text-dark text-xs font-medium shadow-sm">Oyun</span>
                         <span class="tag language px-3 py-1 rounded-full bg-secondary text-dark text-xs font-medium shadow-sm">Godot</span>
                       </div>
@@ -715,19 +951,19 @@
               </div>
               
               <!-- Project 0 -->
-              <div data-aos="fade-up" class="project-card bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="mobile react">
-                <div class="flex flex-col md:flex-row h-full relative">
-                  <div class="md:w-2/5 h-full">
-                    <div class="h-full">
-                      <img src="../codeproject/HISTanbulSQ1.png" alt="HISTanbul" class="w-full h-full object-cover">
+              <div data-aos="fade-up" class="project-card compact-project-card bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="mobile vue nodejs">
+                <div class="standard-card-layout">
+                  <div class="standard-card-media">
+                    <div class="standard-card-frame">
+                      <img src="../codeproject/HISTanbulSQ1.png" alt="HISTanbul" loading="lazy">
                     </div>
                   </div>
-                  <div class="md:w-3/5 p-6 flex flex-col">
-                    <h3 class="text-2xl font-bold mb-2 text-accent">HISTanbul (Istanbul Trip Planner)</h3>
-                    <p class="text-sm text-gray-300 mb-4">Aralık 2024</p>
-                    <p>İETT ve Tech İstanbul'un düzenlediği İstanbul'un Toplu Ulaşımında Akılcı Çözümler Hackathonu için 4 kişilik bir grupla 1 gün içinde turistler için hazır rotalarla İstanbul'u İETT otobüsleriyle gezdirmeyi hedefleyen bir uygulamayı React Native ile geliştirdik.</p>
+                  <div class="standard-card-body">
+                    <h3 class="font-bold text-accent">HISTanbul (Istanbul Trip Planner)</h3>
+                    <p class="standard-card-date text-gray-300">Aralık 2024</p>
+                    <p class="standard-card-description">İETT ve Tech İstanbul’un toplu ulaşım hackathonunda dört kişilik ekiple bir günde geliştirdiğimiz uygulama, turistlere İETT otobüsleriyle hazır İstanbul rotaları sunuyor. Ionic Vue arayüzü, Node.js ve Express API’sine bağlanıyor.</p>
                     
-                    <div class="mt-auto flex justify-between items-center">
+                    <div class="standard-card-footer">
                       <a href="https://github.com/betterbytebuilders/app-frontend" target="_blank" class="inline-block text-accent hover:text-white transition-colors duration-300">
                         <span class="flex items-center">
                           <span>GitHub'da İncele</span>
@@ -738,9 +974,10 @@
                       </a>
                       
                       <!-- Tag container positioned at bottom right -->
-                      <div class="flex flex-wrap gap-1.5 justify-end">
+                      <div class="flex flex-wrap gap-1.5">
                         <span class="tag platform px-3 py-1 rounded-full bg-primary text-white text-xs font-medium shadow-sm">Mobil</span>
-                        <span class="tag language px-3 py-1 rounded-full bg-secondary text-dark text-xs font-medium shadow-sm">React</span>
+                        <span class="tag language px-3 py-1 rounded-full bg-secondary text-dark text-xs font-medium shadow-sm">Vue</span>
+                        <span class="tag language px-3 py-1 rounded-full bg-secondary text-white text-xs font-medium shadow-sm">Node.js</span>
                       </div>
                     </div>
                   </div>
@@ -748,19 +985,19 @@
               </div>
 
               <!-- Project 1 -->
-              <div data-aos="fade-up" class="project-card bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="mobile react">
-                <div class="flex flex-col md:flex-row h-full">
-                  <div class="md:w-2/5 h-full">
-                    <div class="h-full">
-                      <img src="../codeproject/RadioAppSQ1.png" alt="Radiosphere" class="w-full h-full object-cover">
+              <div data-aos="fade-up" class="project-card bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="mobile react nodejs">
+                <div class="standard-card-layout">
+                  <div class="standard-card-media">
+                    <div class="standard-card-frame">
+                      <img src="../codeproject/RadioAppSQ1.png" alt="Radiosphere" loading="lazy">
                     </div>
                   </div>
-                  <div class="md:w-3/5 p-6 flex flex-col">
-                    <h3 class="text-2xl font-bold mb-2 text-accent">Radiosphere (Internet Radio App)</h3>
-                    <p class="text-sm text-gray-300 mb-4">Temmuz 2024</p>
-                    <p>Mita'daki yaz stajım kapsamında React Native ile geliştirdiğim internet radyosu mobil uygulaması.</p>
+                  <div class="standard-card-body">
+                    <h3 class="font-bold text-accent">Radiosphere (Internet Radio App)</h3>
+                    <p class="standard-card-date text-gray-300">Temmuz 2024</p>
+                    <p>Mita'daki yaz stajım kapsamında geliştirdiğim internet radyosu uygulaması. Mobil arayüz React Native, arka uç Node.js ve PostgreSQL kullanıyor.</p>
                     
-                    <div class="mt-auto flex justify-between items-center">
+                    <div class="standard-card-footer">
                       <a href="https://github.com/omeralperguzel/RadioApp" target="_blank" class="inline-block text-accent hover:text-white transition-colors duration-300">
                         <span class="flex items-center">
                           <span>GitHub'da İncele</span>
@@ -771,9 +1008,10 @@
                       </a>
                       
                       <!-- Tag container positioned at bottom right -->
-                      <div class="flex flex-wrap gap-1.5 justify-end">
+                      <div class="flex flex-wrap gap-1.5">
                         <span class="tag platform px-3 py-1 rounded-full bg-primary text-white text-xs font-medium shadow-sm">Mobil</span>
                         <span class="tag language px-3 py-1 rounded-full bg-secondary text-dark text-xs font-medium shadow-sm">React</span>
+                        <span class="tag language px-3 py-1 rounded-full bg-secondary text-white text-xs font-medium shadow-sm">Node.js</span>
                       </div>
                     </div>
                   </div>
@@ -782,18 +1020,18 @@
               
               <!-- Project 2 -->
               <div data-aos="fade-up" data-aos-delay="100" class="project-card bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="game unity">
-                <div class="flex flex-col md:flex-row h-full relative">
-                  <div class="md:w-2/5 h-full">
-                    <div class="h-full">
-                      <img src="../codeproject/RushRacerSQ1.png" alt="Rush Racer" class="w-full h-full object-cover">
+                <div class="standard-card-layout">
+                  <div class="standard-card-media">
+                    <div class="standard-card-frame">
+                      <img src="../codeproject/RushRacerSQ1.png" alt="Rush Racer" loading="lazy">
                     </div>
                   </div>
-                  <div class="md:w-3/5 p-6 flex flex-col">
-                    <h3 class="text-2xl font-bold mb-2 text-accent">Rush Racer</h3>
-                    <p class="text-sm text-gray-300 mb-4">Aralık 2023</p>
+                  <div class="standard-card-body">
+                    <h3 class="font-bold text-accent">Rush Racer</h3>
+                    <p class="standard-card-date text-gray-300">Aralık 2023</p>
                     <p>TED Üniversitesi SENG 463 dersi projesi olarak yapılmış, Unity üzerinden 2 pist ve farklı araçlarla yapılmış araba yarışı oyunu.</p>
                     
-                    <div class="mt-auto flex justify-between items-center">
+                    <div class="standard-card-footer">
                       <a href="https://github.com/duyguyesiloglu/RushRacer" target="_blank" class="inline-block text-accent hover:text-white transition-colors duration-300">
                         <span class="flex items-center">
                           <span>GitHub'da İncele</span>
@@ -804,7 +1042,7 @@
                       </a>
                       
                       <!-- Tag container positioned at bottom right -->
-                      <div class="flex flex-wrap gap-1.5 justify-end">
+                      <div class="flex flex-wrap gap-1.5">
                         <span class="tag project-type px-3 py-1 rounded-full bg-accent text-dark text-xs font-medium shadow-sm">Oyun</span>
                         <span class="tag language px-3 py-1 rounded-full bg-secondary text-dark text-xs font-medium shadow-sm">Unity</span>
                       </div>
@@ -815,18 +1053,18 @@
               
               <!-- Project 3 -->
               <div data-aos="fade-up" data-aos-delay="200" class="project-card bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="game unity">
-                <div class="flex flex-col md:flex-row h-full">
-                  <div class="md:w-2/5 h-full">
-                    <div class="h-full">
-                      <img src="../codeproject/PostaSonKararSQ1.png" alt="Posta: Son Karar" class="w-full h-full object-cover">
+                <div class="standard-card-layout">
+                  <div class="standard-card-media">
+                    <div class="standard-card-frame">
+                      <img src="../codeproject/PostaSonKararSQ1.png" alt="Posta: Son Karar" loading="lazy">
                     </div>
                   </div>
-                  <div class="md:w-3/5 p-6 flex flex-col">
-                    <h3 class="text-2xl font-bold mb-2 text-accent">Posta: Son Karar</h3>
-                    <p class="text-sm text-gray-300 mb-4">Ekim 2023</p>
+                  <div class="standard-card-body">
+                    <h3 class="font-bold text-accent">Posta: Son Karar</h3>
+                    <p class="standard-card-date text-gray-300">Ekim 2023</p>
                     <p>%100 Game Jam için yapılmış, hem karar alınıp hem postacının kontrol edilebildiği, yarışma sonucunda ilk 10'a girmiş oyun.</p>
                     
-                    <div class="mt-auto flex justify-between items-center">
+                    <div class="standard-card-footer">
                       <a href="https://alphe7.itch.io/posta-son-karar" target="_blank" class="inline-block text-accent hover:text-white transition-colors duration-300">
                         <span class="flex items-center">
                           <span>itch.io'da İncele</span>
@@ -837,7 +1075,7 @@
                       </a>
                       
                       <!-- Tag container positioned at bottom right -->
-                      <div class="flex flex-wrap gap-1.5 justify-end">
+                      <div class="flex flex-wrap gap-1.5">
                         <span class="tag project-type px-3 py-1 rounded-full bg-accent text-dark text-xs font-medium shadow-sm">Oyun</span>
                         <span class="tag language px-3 py-1 rounded-full bg-secondary text-dark text-xs font-medium shadow-sm">Unity</span>
                       </div>
@@ -848,18 +1086,18 @@
               
               <!-- Project 4 -->
               <div data-aos="fade-up" data-aos-delay="300" class="project-card bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="database java">
-                <div class="flex flex-col md:flex-row h-full">
-                  <div class="md:w-2/5 h-full">
-                    <div class="h-full">
-                      <img src="../codeproject/LibraryManagementPlaceholderSQ1.png" alt="Library Management System" class="w-full h-full object-cover">
+                <div class="standard-card-layout">
+                  <div class="standard-card-media">
+                    <div class="standard-card-frame">
+                      <img src="../codeproject/LibraryManagementPlaceholderSQ1.png" alt="Library Management System" loading="lazy">
                     </div>
                   </div>
-                  <div class="md:w-3/5 p-6 flex flex-col">
-                    <h3 class="text-2xl font-bold mb-2 text-accent">MySQL Library Management System</h3>
-                    <p class="text-sm text-gray-300 mb-4">Mayıs 2023</p>
+                  <div class="standard-card-body">
+                    <h3 class="font-bold text-accent">MySQL Library Management System</h3>
+                    <p class="standard-card-date text-gray-300">Mayıs 2023</p>
                     <p>TED Üniversitesi CMPE 232 dersi projesi olarak yapılmış, MySQL ve Java Spring üzerinden yazılmış kütüphane yönetimi yazılımı.</p>
                     
-                    <div class="mt-auto flex justify-between items-center">
+                    <div class="standard-card-footer">
                       <a href="https://github.com/omeralperguzel" target="_blank" class="inline-block text-accent hover:text-white transition-colors duration-300">
                         <span class="flex items-center">
                           <span>GitHub'da İncele</span>
@@ -870,7 +1108,7 @@
                       </a>
                       
                       <!-- Tag container positioned at bottom right -->
-                      <div class="flex flex-wrap gap-1.5 justify-end">
+                      <div class="flex flex-wrap gap-1.5">
                         <span class="tag project-type px-3 py-1 rounded-full bg-accent text-dark text-xs font-medium shadow-sm">Database</span>
                         <span class="tag language px-3 py-1 rounded-full bg-secondary text-dark text-xs font-medium shadow-sm">Java</span>
                       </div>
@@ -881,18 +1119,18 @@
               
               <!-- Project 5 -->
               <div data-aos="fade-up" data-aos-delay="300" class="project-card bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="game unity">
-                <div class="flex flex-col md:flex-row h-full">
-                  <div class="md:w-2/5 h-full">
-                    <div class="h-full">
-                      <img src="../codeproject/ReapingOfTheSowAd5.png" alt="Reaping Of The Sow" class="w-full h-full object-cover">
+                <div class="standard-card-layout">
+                  <div class="standard-card-media">
+                    <div class="standard-card-frame">
+                      <img src="../codeproject/ReapingOfTheSowAd5.png" alt="Reaping Of The Sow" loading="lazy">
                     </div>
                   </div>
-                  <div class="md:w-3/5 p-6 flex flex-col">
-                    <h3 class="text-2xl font-bold mb-2 text-accent">Reaping Of The Sow</h3>
-                    <p class="text-sm text-gray-300 mb-4">Ekim 2022</p>
+                  <div class="standard-card-body">
+                    <h3 class="font-bold text-accent">Reaping Of The Sow</h3>
+                    <p class="standard-card-date text-gray-300">Ekim 2022</p>
                     <p>Greeny Game Jam 2022 için yapılmış, oyuncunun yaptıklarının sonuçlarını görebileceği 3 bölümlük bir oyun projesi.</p>
                     
-                    <div class="mt-auto flex justify-between items-center">
+                    <div class="standard-card-footer">
                       <a href="https://alphe7.itch.io/reaping-of-the-sow" target="_blank" class="inline-block text-accent hover:text-white transition-colors duration-300">
                         <span class="flex items-center">
                           <span>itch.io'da İncele</span>
@@ -903,7 +1141,7 @@
                       </a>
                       
                       <!-- Tag container positioned at bottom right -->
-                      <div class="flex flex-wrap gap-1.5 justify-end">
+                      <div class="flex flex-wrap gap-1.5">
                         <span class="tag project-type px-3 py-1 rounded-full bg-accent text-dark text-xs font-medium shadow-sm">Oyun</span>
                         <span class="tag language px-3 py-1 rounded-full bg-secondary text-dark text-xs font-medium shadow-sm">Unity</span>
                       </div>
@@ -914,18 +1152,18 @@
               
               <!-- Project 6 -->
               <div data-aos="fade-up" data-aos-delay="300" class="project-card bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-accent/20 transition-all duration-300" data-tags="game java">
-                <div class="flex flex-col md:flex-row h-full">
-                  <div class="md:w-2/5 h-full">
-                    <div class="h-full">
-                      <img src="../codeproject/SuperMarioJavaSQ1.png" alt="Super Mario Bros. Prototype on Java" class="w-full h-full object-cover">
+                <div class="standard-card-layout">
+                  <div class="standard-card-media">
+                    <div class="standard-card-frame">
+                      <img src="../codeproject/SuperMarioJavaSQ1.png" alt="Super Mario Bros. Prototype on Java" loading="lazy">
                     </div>
                   </div>
-                  <div class="md:w-3/5 p-6 flex flex-col">
-                    <h3 class="text-2xl font-bold mb-2 text-accent">Super Mario Bros. Prototype on Java</h3>
-                    <p class="text-sm text-gray-300 mb-4">Mayıs 2022</p>
+                  <div class="standard-card-body">
+                    <h3 class="font-bold text-accent">Super Mario Bros. Prototype on Java</h3>
+                    <p class="standard-card-date text-gray-300">Mayıs 2022</p>
                     <p>TED Üniversitesi CMPE 114 dersi projesi olarak yapılmış, oyun içi arayüz, düşman, bölüm geçişlerinin denendiği bir oyun projesi.</p>
                     
-                    <div class="mt-auto flex justify-between items-center">
+                    <div class="standard-card-footer">
                       <a href="https://github.com/omeralperguzel/MarioGamePrototype" target="_blank" class="inline-block text-accent hover:text-white transition-colors duration-300">
                         <span class="flex items-center">
                           <span>GitHub'da İncele</span>
@@ -936,7 +1174,7 @@
                       </a>
                       
                       <!-- Tag container positioned at bottom right -->
-                      <div class="flex flex-wrap gap-1.5 justify-end">
+                      <div class="flex flex-wrap gap-1.5">
                         <span class="tag project-type px-3 py-1 rounded-full bg-accent text-dark text-xs font-medium shadow-sm">Oyun</span>
                         <span class="tag language px-3 py-1 rounded-full bg-secondary text-dark text-xs font-medium shadow-sm">Java</span>
                       </div>
@@ -1002,11 +1240,13 @@
     <script src="../script.js"></script>
     <script>
       // Initialize GLightbox
-      const lightbox = GLightbox({
-        touchNavigation: true,
-        loop: true,
-        autoplayVideos: true
-      });
+      if (typeof GLightbox !== 'undefined') {
+        GLightbox({
+          touchNavigation: true,
+          loop: true,
+          autoplayVideos: true
+        });
+      }
 
       // Navbar scroll effect with layout change
       window.addEventListener('scroll', function() {
@@ -1036,67 +1276,36 @@
       // Tag filtering functionality
       document.addEventListener('DOMContentLoaded', function() {
         const filterButtons = document.querySelectorAll('.tag-filter');
-        const projectCards = document.querySelectorAll('.project-card');
-        const featuredProject = document.getElementById('featuredSmartSubway');
-        const smartSubwayComponents = document.querySelectorAll('.smartsubway-component');
-        
+        const projectCards = document.querySelectorAll('#projectsContainer .project-card');
+        const featuredProjects = document.getElementById('featuredProjects');
+        const matchesTag = (card, tag) => card.dataset.tags?.split(' ').includes(tag);
+
         filterButtons.forEach(button => {
           button.addEventListener('click', function() {
-            const selectedTag = this.getAttribute('data-tag');
-            
-            // Toggle active class on buttons
+            const selectedTag = button.dataset.tag;
+            const showAll = selectedTag === 'all';
+
             filterButtons.forEach(btn => btn.classList.remove('active', 'bg-accent', 'bg-dark/50'));
-            this.classList.add('active', 'bg-accent');
-            
-            // Special handling for filtering
-            if (selectedTag === 'all') {
-              // Show featured project, hide individual components
-              featuredProject.style.display = 'block';
-              smartSubwayComponents.forEach(component => {
-                component.style.display = 'none';
-              });
-              
-              // Show all other projects
-              projectCards.forEach(card => {
-                if (!card.classList.contains('smartsubway-component')) {
-                  card.style.display = 'block';
-                  card.classList.add('animated-fadeIn');
-                }
-              });
-            } else {
-              // Hide featured project
-              featuredProject.style.display = 'none';
-              
-              // Show matching smartsubway components
-              smartSubwayComponents.forEach(component => {
-                const componentTags = component.getAttribute('data-tags').split(' ');
-                if (componentTags.includes(selectedTag)) {
-                  component.style.display = 'block';
-                  component.classList.add('animated-fadeIn');
-                } else {
-                  component.style.display = 'none';
-                  component.classList.remove('animated-fadeIn');
-                }
-              });
-              
-              // Filter regular projects
-              projectCards.forEach(card => {
-                if (!card.classList.contains('smartsubway-component')) {
-                  const cardTags = card.getAttribute('data-tags')?.split(' ') || [];
-                  
-                  if (cardTags.includes(selectedTag)) {
-                    card.style.display = 'block';
-                    card.classList.add('animated-fadeIn');
-                  } else {
-                    card.style.display = 'none';
-                    card.classList.remove('animated-fadeIn');
-                  }
-                }
-              });
-            }
+            button.classList.add('active', 'bg-accent');
+
+            featuredProjects.hidden = !showAll;
+
+            projectCards.forEach(card => {
+              const matchesFilter = showAll
+                ? !card.classList.contains('filter-only-project')
+                : matchesTag(card, selectedTag);
+              card.style.display = matchesFilter ? 'block' : 'none';
+              card.classList.toggle('animated-fadeIn', Boolean(matchesFilter));
+            });
+
+            if (typeof AOS !== 'undefined') AOS.refresh();
           });
         });
-        
+
+        document.getElementById('national-pulse-repo-link').addEventListener('click', () => {
+          document.querySelector('.tag-filter[data-tag="ai"]').click();
+        });
+
         // Image Modal Functionality
         const modal = document.getElementById('imageModal');
         const modalImage = document.getElementById('modalImage');
