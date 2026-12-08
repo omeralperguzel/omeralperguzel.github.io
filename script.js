@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   
   // Theme toggle functionality
-  const themeToggleBtn = document.getElementById('themeToggle');
+  const themeToggleButtons = document.querySelectorAll('#themeToggle, [data-theme-toggle]');
   const sunIcon = document.querySelector('.sun-icon');
   const moonIcon = document.querySelector('.moon-icon');
   
@@ -142,13 +142,13 @@ document.addEventListener('DOMContentLoaded', function() {
   document.documentElement.setAttribute('data-theme', savedTheme);
   
   // Only call updateThemeIcons if we're on a page with theme toggle buttons
-  if (themeToggleBtn && (sunIcon || moonIcon)) {
+  if (themeToggleButtons.length && (sunIcon || moonIcon)) {
     updateThemeIcons(savedTheme);
   }
   
   // Handle theme toggle click
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', function() {
+  themeToggleButtons.forEach(button => {
+    button.addEventListener('click', function() {
       const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
       const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
       
@@ -163,7 +163,7 @@ document.addEventListener('DOMContentLoaded', function() {
       // Save user preference
       localStorage.setItem('theme', newTheme);
     });
-  }
+  });
   
   function updateThemeIcons(theme) {
     // Get all theme icons in the page
