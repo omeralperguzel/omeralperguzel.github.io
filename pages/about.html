@@ -44,6 +44,44 @@
     <!-- Custom styles -->
     <link href="../style.css" rel="stylesheet" type="text/css" />
 
+    <style>
+      #yongatek {
+        scroll-margin-top: 92px;
+      }
+      .organization-row {
+        display: grid;
+        grid-template-columns: 56px minmax(0, 1fr);
+        gap: 12px;
+        align-items: start;
+      }
+      .organization-logo {
+        display: grid;
+        place-items: center;
+        width: 56px;
+        height: 56px;
+        padding: 6px;
+        overflow: hidden;
+        border-radius: 10px;
+        background: #fff;
+      }
+      .organization-logo-dark {
+        background: #18212e;
+      }
+      .organization-logo img {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: contain;
+        border-radius: 0;
+      }
+      .experience-company {
+        color: inherit;
+        text-decoration: underline;
+        text-decoration-color: var(--color-accent);
+        text-underline-offset: 3px;
+      }
+    </style>
+
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
 
@@ -153,25 +191,61 @@
             </h2>
             <div class="max-w-5xl mx-auto bg-dark/30 backdrop-blur-md rounded-xl p-5 sm:p-8 shadow-lg">
               <p class="mb-4">
-                Bilgisayar mühendisiyim. Sayısal donanım tasarımı, bilgisayar mimarisi ve doğal dil işleme üzerine çalışıyorum. Yazılım projelerinin yanında arayüz tasarımı ve çizimle de ilgileniyorum.
+                Bilgisayar mühendisiyim. Sayısal donanım tasarımı, bilgisayar mimarisi ve doğal dil işleme üzerine çalışıyorum. Yazılım projelerimde ağırlıklı olarak Java, JavaScript ve C kullanıyorum. React ve Node.js ile web uygulamaları geliştiriyor, Python’la yapay zekâ çalışmaları yürütüyorum.
+              </p>
+              <p>
+                C# ve Flutter da kullanıyorum. Oyun ve mobil uygulama geliştirme alanlarında kendimi geliştiriyor, arayüz tasarımı ve çizimle de ilgileniyorum. Tarih ve kültür konularıyla ilgilenmeyi seviyorum.
               </p>
 
-              <h3 class="text-xl font-bold text-accent mb-2 mt-6">Eğitim</h3>
-              <p class="mb-4">
-                TED Üniversitesi Bilgisayar Mühendisliği lisans programından 2026'da tam burslu onur öğrencisi olarak 3,10/4,00 AGNO ile mezun oldum. Uluslararası İlişkiler yan dalımı 4,00/4,00 AGNO ile tamamladım. 2026'dan beri Hacettepe Üniversitesi Bilgisayar Mühendisliği bütünleşik doktora programında derin öğrenme, doğal dil işleme, veri madenciliği ve ileri bilgisayar mimarisi dersleri alıyorum.
-              </p>
-              <p class="mb-4">
-                İstanbul Üniversitesi Grafik Tasarım ön lisans programını 2022–2024 yılları arasında onur öğrencisi olarak tamamladım.
-              </p>
+              <section aria-labelledby="education-heading">
+                <h3 id="education-heading" class="text-[18px] leading-snug font-bold text-accent mb-2 mt-6">Eğitim</h3>
+                <ul class="divide-y divide-accent/30">
+                  <li class="organization-row py-3">
+                    <span class="organization-logo"><img src="../about/logos/hacettepe.png" alt="" width="56" height="56" loading="lazy"></span>
+                    <div>
+                      <h4 class="text-[16px] leading-snug font-bold">Hacettepe Üniversitesi</h4>
+                      <p class="mt-1 font-semibold">Bilgisayar Mühendisliği · Bütünleşik doktora</p>
+                      <p class="text-[13px] leading-relaxed">2026’dan beri devam ediyor</p>
+                      <p class="mt-2">Derin Öğrenme, Doğal Dil İşleme, İleri Bilgisayar Mimarisi ve Veri Madenciliği derslerini alıyorum.</p>
+                    </div>
+                  </li>
+                  <li class="organization-row py-3">
+                    <span class="organization-logo"><img src="../about/logos/tedu.png" alt="" width="56" height="56" loading="lazy"></span>
+                    <div>
+                      <h4 class="text-[16px] leading-snug font-bold">TED Üniversitesi</h4>
+                      <p class="mt-1 font-semibold">Bilgisayar Mühendisliği · Lisans</p>
+                      <p class="text-[13px] leading-relaxed">2021–2026 · AGNO 3,10/4,00 · Tam burslu · Onur öğrencisi</p>
+                      <p class="mt-2">Seçmeli olarak Oyun Tasarımı ve Programlama, Bilgisayar Grafiği, Paralel Programlama, Bilgisayar Mühendisliği’nde Araştırmaya Giriş ve Makine Öğrenimine Giriş derslerini aldım.</p>
+                      <p class="mt-3 font-semibold">Uluslararası İlişkiler · Ek dal</p>
+                      <p class="text-[13px] leading-relaxed">2023–2025 · AGNO 4,00/4,00</p>
+                    </div>
+                  </li>
+                  <li class="organization-row py-3">
+                    <span class="organization-logo"><img src="../about/logos/istanbul-universitesi.png" alt="" width="56" height="56" loading="lazy"></span>
+                    <div>
+                      <h4 class="text-[16px] leading-snug font-bold">İstanbul Üniversitesi</h4>
+                      <p class="mt-1 font-semibold">Siyaset Bilimi ve Uluslararası İlişkiler · Lisans (AUZEF)</p>
+                      <p class="text-[13px] leading-relaxed">2026’dan beri devam ediyor</p>
+                      <p class="mt-3 font-semibold">Grafik Tasarım · Ön lisans (AUZEF)</p>
+                      <p class="text-[13px] leading-relaxed">2022–2024 · AGNO 3,09/4,00 · Onur öğrencisi</p>
+                    </div>
+                  </li>
+                </ul>
+              </section>
 
               <section aria-labelledby="experience-heading">
                 <h3 id="experience-heading" class="text-[18px] leading-snug font-bold text-accent mb-3 mt-6">İş Deneyimi</h3>
-                <article class="rounded-lg bg-dark/30 p-4 sm:p-6">
-                  <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h4 class="text-[16px] leading-snug font-bold">Yongatek Microelectronics</h4>
-                    <p class="text-[12px] leading-relaxed">Ağustos – Eylül 2026</p>
+                <article id="yongatek" class="rounded-lg border border-primary/30 bg-dark/30 p-4 sm:p-6">
+                  <div class="organization-row">
+                    <span class="organization-logo organization-logo-dark"><img src="../about/logos/yongatek.webp" alt="" width="56" height="56" loading="lazy"></span>
+                    <div>
+                      <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                        <h4 class="text-[16px] leading-snug font-bold"><a href="https://www.linkedin.com/company/yongatek/" target="_blank" rel="noopener noreferrer" class="experience-company">Yongatek Microelectronics</a></h4>
+                        <p class="text-[12px] leading-relaxed">Ağustos – Eylül 2026</p>
+                      </div>
+                      <p class="mt-1 font-semibold">ASIC Fiziksel Tasarım Stajyeri</p>
+                    </div>
                   </div>
-                  <p class="mt-1 font-semibold">ASIC Fiziksel Tasarım Stajyeri</p>
                   <ul class="mt-3 list-disc space-y-2 pl-5">
                     <li>LibreLane ile GF180MCU üzerinde SHA-256 ve kıyaslama çekirdekleri için sentezden yerleşim, yönlendirme ve fiziksel doğrulamaya uzanan ASIC akışını yürüttüm.</li>
                     <li>OpenFPGA mantık bloklarını fiziksel makrolara dönüştürüp 2 × 2 dizide birleştirdim. Statik zamanlama analizi ve yerleşim sonrası kapı düzeyi benzetimler yaptım.</li>
@@ -181,33 +255,67 @@
 
                 <h4 class="mt-4 text-[14px] leading-snug font-bold text-accent">Önceki Deneyimler</h4>
                 <ul class="mt-2 divide-y divide-gray-light/20 text-[13px] leading-relaxed">
-                  <li class="py-2">
-                    <p class="font-semibold">Mita Corporation</p>
-                    <p class="flex flex-wrap justify-between gap-x-4"><span>Yazılım Geliştirme Uzmanı</span><span>Kasım 2025 – Haziran 2026</span></p>
-                    <p class="flex flex-wrap justify-between gap-x-4"><span>Full Stack Geliştirme Stajyeri</span><span>Temmuz 2024 – Ağustos 2025</span></p>
+                  <li class="organization-row py-3">
+                    <span class="organization-logo"><img src="../about/logos/mita.png" alt="" width="56" height="56" loading="lazy"></span>
+                    <div>
+                      <p class="font-semibold"><a href="https://www.linkedin.com/company/mita-corporation-it-consulting-trade-inc/" target="_blank" rel="noopener noreferrer" class="experience-company">Mita Corporation</a></p>
+                      <p class="flex flex-wrap justify-between gap-x-4"><span>Yazılım Geliştirme Uzmanı</span><span>Kasım 2025 – Haziran 2026</span></p>
+                      <p class="flex flex-wrap justify-between gap-x-4"><span>Full Stack Geliştirme Stajyeri</span><span>Temmuz 2024 – Ağustos 2025</span></p>
+                    </div>
                   </li>
-                  <li class="flex flex-wrap justify-between gap-x-4 py-2">
-                    <p><strong>Devri Robotik</strong> · Yazılım Stajyeri</p><p>Ağustos – Eylül 2024</p>
+                  <li class="organization-row py-3">
+                    <span class="organization-logo"><img src="../about/logos/devri-robotik.png" alt="" width="56" height="56" loading="lazy"></span>
+                    <div>
+                      <p class="font-semibold"><a href="https://tr.linkedin.com/company/devri-robotik" target="_blank" rel="noopener noreferrer" class="experience-company">Devri Robotik</a></p>
+                      <p class="flex flex-wrap justify-between gap-x-4"><span>Yazılım Stajyeri</span><span>Ağustos – Eylül 2024</span></p>
+                    </div>
                   </li>
-                  <li class="flex flex-wrap justify-between gap-x-4 py-2">
-                    <p><strong>TED Üniversitesi (TEDU App)</strong> · Çalışan Öğrenci</p><p>Ağustos 2023 – Ocak 2024</p>
+                  <li class="organization-row py-3">
+                    <span class="organization-logo"><img src="../about/logos/tedu.png" alt="" width="56" height="56" loading="lazy"></span>
+                    <div>
+                      <p class="font-semibold">TED Üniversitesi (TEDU App)</p>
+                      <p class="flex flex-wrap justify-between gap-x-4"><span>Çalışan Öğrenci</span><span>Ağustos 2023 – Ocak 2024</span></p>
+                    </div>
                   </li>
-                  <li class="py-2"><strong>Biriktir</strong> · Kullanıcı Arayüzü Tasarımı Stajyeri</li>
+                  <li class="organization-row py-3">
+                    <span class="organization-logo"><img src="../about/logos/biriktir.png" alt="" width="56" height="56" loading="lazy"></span>
+                    <div>
+                      <p class="font-semibold">Biriktir</p>
+                      <p class="flex flex-wrap justify-between gap-x-4"><span>Kullanıcı Arayüzü Tasarımı Stajyeri</span><span>Ocak – Mart 2023</span></p>
+                    </div>
+                  </li>
                 </ul>
               </section>
 
-              <h3 class="text-xl font-bold text-accent mb-2 mt-6">Öğrenci Toplulukları</h3>
-              <p class="mb-4">
-                2023–2025 yılları arasında ALECTED ekibinde takım liderliği ve teknik dokümantasyon sorumluluğu üstlendim. Shell Eco-Marathon 2023 Fransa'ya katılan ilk prototip aracın yapımına katkıda bulundum. Ayrıca 2022–2026 yılları arasında Uzak Doğu Kültür Topluluğu'nda kurucu üye ve denetleme kurulu başkanı olarak görev aldım.
-              </p>
-              
-              <p class="mb-4">
-                Programlamada ağırlıklı olarak Java, JavaScript ve C kullanıyorum, aynı zamanda C#, Python, React, Node.js ve Flutter öğreniyor ve kullanıyorum. Oyun geliştirme, mobil uygulama geliştirme ve yapay zeka alanlarında kendimi geliştirmeye devam ediyorum.
-              </p>
-              
-              <p>
-                Tüm bunların yanında tarih ve kültür konularıyla ilgilenmeyi seviyorum.
-              </p>
+              <section aria-labelledby="communities-heading">
+                <h3 id="communities-heading" class="text-[18px] leading-snug font-bold text-accent mb-2 mt-6">Öğrenci Toplulukları</h3>
+                <ul class="divide-y divide-gray-light/20">
+                  <li class="py-3">
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h4 class="text-[15px] leading-snug font-bold">ALECTED</h4>
+                      <p class="text-[12px] leading-relaxed">2023–2025</p>
+                    </div>
+                    <p class="font-semibold">Takım Lideri ve Teknik Dokümantasyon Lideri</p>
+                    <p>Shell Eco-Marathon Europe 2023’e katılım için sponsorluk ve bütçe sorunlarını çözdüm. TEKNOFEST Robotaksi’ye geçişte Kritik Tasarım Raporu’na liderlik ettim ve ROS 2, YOLO ve rota planlama çalışmalarını koordine ettim.</p>
+                  </li>
+                  <li class="py-3">
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h4 class="text-[15px] leading-snug font-bold">Neo CompuTED</h4>
+                      <p class="text-[12px] leading-relaxed">2024–2025</p>
+                    </div>
+                    <p class="font-semibold">Sistem Mimarı ve Proje Koordinatörü</p>
+                    <p>TEKNOFEST Çip Tasarım Yarışması için CV32E40P RISC-V çekirdeği tabanlı, LDPC hızlandırıcılı mikrodenetleyicinin SoC mimarisini tanımladım. ASIC tasarım ve UVM doğrulama akışlarını planladım.</p>
+                  </li>
+                  <li class="py-3">
+                    <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h4 class="text-[15px] leading-snug font-bold">TEDÜ Uzak Doğu Kültür Topluluğu</h4>
+                      <p class="text-[12px] leading-relaxed">2022–2026</p>
+                    </div>
+                    <p class="font-semibold">Kurucu Üye ve Denetleme Kurulu Başkanı</p>
+                    <p>Japoncanın seçmeli ders olarak açılması için çalıştım ve Toyota Türkiye’ye yalın üretim süreçlerini yerinde incelemek üzere teknik gezi düzenledim.</p>
+                  </li>
+                </ul>
+              </section>
             </div>
           </div>
         </section>
@@ -227,17 +335,11 @@
               <div class="w-full md:w-1/3 bg-dark/30 backdrop-blur-md rounded-xl p-6 shadow-lg">
                 <h3 class="text-xl font-bold text-accent mb-4">Özgeçmiş İndir</h3>
                 <div class="space-y-4">
-                  <a href="../about/OmerAlperGuzelResumeD.pdf" download class="flex items-center gap-2 p-3 bg-dark/50 hover:bg-dark/70 rounded-lg transition-colors duration-300">
+                  <a href="../about/OmerAlperGuzelResumeD.pdf?v=2026-12" download class="flex items-center gap-2 p-3 bg-dark/50 hover:bg-dark/70 rounded-lg transition-colors duration-300">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                     </svg>
                     <span>İngilizce Detaylı CV (PDF)</span>
-                  </a>
-                  <a href="../about/OmerAlperGuzelResumeG.pdf" download class="flex items-center gap-2 p-3 bg-dark/50 hover:bg-dark/70 rounded-lg transition-colors duration-300">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                    <span>İngilizce Grafik CV (PDF)</span>
                   </a>
                 </div>
               </div>
@@ -246,14 +348,14 @@
               <div class="w-full md:w-2/3 bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg h-[600px]">
                 <div class="bg-dark/50 text-white p-3 flex justify-between items-center">
                   <span class="font-semibold">CV Önizleme</span>
-                  <a href="../about/OmerAlperGuzelResumeD.pdf" target="_blank" class="text-accent hover:text-white transition-colors duration-300">
+                  <a href="../about/OmerAlperGuzelResumeD.pdf?v=2026-12" target="_blank" rel="noopener noreferrer" class="text-accent hover:text-white transition-colors duration-300">
                     Yeni Sekmede Aç
                   </a>
                 </div>
-                <object data="../about/OmerAlperGuzelResumeD.pdf" type="application/pdf" class="w-full h-[550px]">
+                <object data="../about/OmerAlperGuzelResumeD.pdf?v=2026-12" type="application/pdf" class="w-full h-[550px]">
                   <div class="flex flex-col items-center justify-center h-full p-6 text-center">
                     <p class="mb-4">PDF görüntüleyici tarayıcınız tarafından desteklenmiyor.</p>
-                    <a href="../about/OmerAlperGuzelResumeD.pdf" download class="px-4 py-2 bg-accent text-dark rounded-lg hover:bg-accent/80 transition-colors duration-300">
+                    <a href="../about/OmerAlperGuzelResumeD.pdf?v=2026-12" download class="px-4 py-2 bg-accent text-dark rounded-lg hover:bg-accent/80 transition-colors duration-300">
                       PDF'i İndir
                     </a>
                   </div>
@@ -275,7 +377,7 @@
               Alper<br>
               Güzel
             </h3>
-            <p class="text-sm mt-2">2023 - 2025</p>
+            <p class="text-sm mt-2">2023 - 2026</p>
           </div>
           
           <!-- Right side: Social icons -->
