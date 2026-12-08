@@ -48,6 +48,12 @@
     <!-- Theme-specific styles for tag filters -->
     <style>
       /* Base styles for both themes */
+      #milli-teknoloji-akademisi .ministry-logo {
+        height: auto;
+        aspect-ratio: 1;
+        background: #fff;
+      }
+
       .tag-filter {
         transition: all 0.3s ease;
       }
@@ -90,6 +96,7 @@
       }
       
       /* Industry Sector buttons (Purple color) */
+      html[data-theme="light"] .tag-filter[data-tag="chip-design"],
       html[data-theme="light"] .tag-filter[data-tag="programming"],
       html[data-theme="light"] .tag-filter[data-tag="ai-ml"],
       html[data-theme="light"] .tag-filter[data-tag="design"],
@@ -99,6 +106,7 @@
         color: #553c9a;
         border: 1px solid rgba(159, 122, 234, 0.5);
       }
+      html[data-theme="light"] .tag-filter[data-tag="chip-design"]:hover,
       html[data-theme="light"] .tag-filter[data-tag="programming"]:hover,
       html[data-theme="light"] .tag-filter[data-tag="ai-ml"]:hover,
       html[data-theme="light"] .tag-filter[data-tag="design"]:hover,
@@ -256,6 +264,7 @@
                   <div class="filter-group">
                     <div class="text-center mb-2 text-sm font-medium text-info">Dönem</div>
                     <div class="flex gap-2 flex-wrap justify-center">
+                      <button class="tag-filter px-3 py-1 rounded-full bg-info/30 hover:bg-info text-info hover:text-white text-sm transition-colors duration-300 font-medium" data-tag="2026">2026</button>
                       <button class="tag-filter px-3 py-1 rounded-full bg-info/30 hover:bg-info text-info hover:text-white text-sm transition-colors duration-300 font-medium" data-tag="2024-2025">2024-2025</button>
                       <button class="tag-filter px-3 py-1 rounded-full bg-info/30 hover:bg-info text-info hover:text-white text-sm transition-colors duration-300 font-medium" data-tag="2022-2023">2022-2023</button>
                       <button class="tag-filter px-3 py-1 rounded-full bg-info/30 hover:bg-info text-info hover:text-white text-sm transition-colors duration-300 font-medium" data-tag="2021-earlier">2021 ve Öncesi</button>
@@ -277,6 +286,7 @@
                     <div class="text-center mb-2 text-sm font-medium text-purple">Sektör/Alan</div>
                     <div class="flex gap-2 flex-wrap justify-center">
                       <button class="tag-filter px-3 py-1 rounded-full bg-purple/30 hover:bg-purple text-purple hover:text-white text-sm transition-colors duration-300 font-medium" data-tag="programming">Programlama</button>
+                      <button class="tag-filter px-3 py-1 rounded-full bg-purple/30 hover:bg-purple text-purple hover:text-white text-sm transition-colors duration-300 font-medium" data-tag="chip-design">Çip Tasarımı</button>
                       <button class="tag-filter px-3 py-1 rounded-full bg-purple/30 hover:bg-purple text-purple hover:text-white text-sm transition-colors duration-300 font-medium" data-tag="ai-ml">Yapay Zeka</button>
                       <button class="tag-filter px-3 py-1 rounded-full bg-purple/30 hover:bg-purple text-purple hover:text-white text-sm transition-colors duration-300 font-medium" data-tag="design">Tasarım</button>
                       <button class="tag-filter px-3 py-1 rounded-full bg-purple/30 hover:bg-purple text-purple hover:text-white text-sm transition-colors duration-300 font-medium" data-tag="cybersecurity">Siber Güvenlik</button>
@@ -289,6 +299,40 @@
             
             <!-- Coursera IBM Category -->
             <div data-aos="fade-up" class="space-y-16">
+              <div id="milli-teknoloji-akademisi">
+                <h3 class="text-2xl font-bold mb-6 text-primary">Milli Teknoloji Akademisi</h3>
+                <p class="mb-6">T.C. Sanayi ve Teknoloji Bakanlığı’nın Çip Tasarımı Uzmanlık Programı kapsamında aldığım eğitim sertifikaları.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <article data-tags="2026 course chip-design" class="bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-primary/20 transition-all duration-300">
+                    <div class="flex h-full flex-col md:flex-row">
+                      <button type="button" class="md:w-1/3 p-6 flex items-center justify-center bg-dark/50" aria-label="Çip Tasarımı Uzmanlık Programı Eğitim Sertifikası görselini büyüt" onclick="openCertificateModal('../certificates/chip-design-specialization.png', 'Çip Tasarımı Uzmanlık Programı Eğitim Sertifikası')">
+                        <img src="../certificates/sanayi-teknoloji-bakanligi.png" width="300" height="300" class="certificate-logo ministry-logo" alt="T.C. Sanayi ve Teknoloji Bakanlığı" loading="lazy">
+                      </button>
+                      <div class="md:w-2/3 p-6">
+                        <h4 class="text-xl font-bold mb-2 text-primary">Çip Tasarımı Uzmanlık Programı Eğitim Sertifikası</h4>
+                        <p class="mb-3"><time datetime="2026-03-03">3 Mart</time> – <time datetime="2026-07-16">16 Temmuz 2026</time></p>
+                        <p class="mb-3">54 oturumluk eğitim programını tamamladım.</p>
+                        <a href="https://drdogrulama.sanayi.gov.tr/tr/verify/52764884921858/" target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-4">Belgeyi doğrula</a>
+                      </div>
+                    </div>
+                  </article>
+
+                  <article data-tags="2026 course chip-design" class="bg-dark/30 backdrop-blur-md rounded-xl overflow-hidden shadow-lg hover:shadow-primary/20 transition-all duration-300">
+                    <div class="flex h-full flex-col md:flex-row">
+                      <button type="button" class="md:w-1/3 p-6 flex items-center justify-center bg-dark/50" aria-label="Çip Tasarımı Temel Eğitim Sertifikası görselini büyüt" onclick="openCertificateModal('../certificates/chip-design-basic.png', 'Çip Tasarımı Temel Eğitim Sertifikası')">
+                        <img src="../certificates/sanayi-teknoloji-bakanligi.png" width="300" height="300" class="certificate-logo ministry-logo" alt="T.C. Sanayi ve Teknoloji Bakanlığı" loading="lazy">
+                      </button>
+                      <div class="md:w-2/3 p-6">
+                        <h4 class="text-xl font-bold mb-2 text-primary">Çip Tasarımı Temel Eğitim Sertifikası</h4>
+                        <p class="mb-3"><time datetime="2026-01-24">24 Ocak</time> – <time datetime="2026-02-22">22 Şubat 2026</time></p>
+                        <p class="mb-3">10 oturumluk eğitim programını tamamladım.</p>
+                        <a href="https://drdogrulama.sanayi.gov.tr/tr/verify/65334991077004/" target="_blank" rel="noopener noreferrer" class="text-accent underline underline-offset-4">Belgeyi doğrula</a>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
               <div>
                 <h3 class="text-2xl font-bold mb-8 text-primary">Coursera IBM AI Engineering Sertifikalarım</h3>
                 <p class="mb-8">2024 yaz tatilinde Coursera ve üniversitemizin anlaşması kapsamında aldığım IBM AI Engineering Coursera kurslarıdır. Bazı ödevlerini yetiştiremediğim için ödev sonrası sertifikalar üniversite sponsorluğunun dışında olacak.</p>
@@ -695,7 +739,7 @@
               Alper<br>
               Güzel
             </h3>
-            <p class="text-sm mt-2">2023 - 2025</p>
+            <p class="text-sm mt-2">2023 - 2026</p>
           </div>
           
           <!-- Right side: Social icons -->
