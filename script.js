@@ -123,6 +123,17 @@ document.addEventListener('DOMContentLoaded', function() {
       loop: true,
       autoplayVideos: true
     });
+    if (typeof siteText === 'function') {
+      lightbox.on('open', () => {
+        for (const [selector, label] of Object.entries({
+          '.gclose': 'Galeriyi kapat',
+          '.gprev': 'Önceki görsel',
+          '.gnext': 'Sonraki görsel'
+        })) {
+          document.querySelector(selector)?.setAttribute('aria-label', siteText(label));
+        }
+      });
+    }
   }
   
   // Initialize typing effect if on home page
@@ -131,7 +142,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
   
   // Theme toggle functionality
-  const themeToggleButtons = document.querySelectorAll('#themeToggle, [data-theme-toggle]');
+  const themeToggleButtons = document.querySelectorAll('#themeToggle, #mobileThemeToggle');
   const sunIcon = document.querySelector('.sun-icon');
   const moonIcon = document.querySelector('.moon-icon');
   
@@ -179,70 +190,85 @@ document.addEventListener('DOMContentLoaded', function() {
     }
   }
 
-  // Mobile menu toggle
+  const header = document.querySelector('header');
+  const siteNavigation = header?.classList.contains('site-header');
+
+  // The local stylesheet keeps the drawer closed before this script runs.
   const mobileMenuToggle = document.getElementById('mobileMenuToggle');
   const closeMenu = document.getElementById('closeMenu');
   const mobileNav = document.getElementById('mobileNav');
-  
-  if (mobileMenuToggle && mobileNav) {
-    mobileMenuToggle.addEventListener('click', function() {
-      mobileNav.classList.remove('translate-x-full');
-    });
-  }
-  
-  if (closeMenu && mobileNav) {
-    closeMenu.addEventListener('click', function() {
-      mobileNav.classList.add('translate-x-full');
-    });
-  }
-  
-  // Navbar scroll effect
-  window.addEventListener('scroll', function() {
-    const header = document.querySelector('header');
-    const logoContainer = document.querySelector('.logo-container');
-    const headerLogo = document.querySelector('.header-logo');
-    const headerTitle = document.querySelector('.header-title');
-    const navLinks = document.querySelector('.nav-links');
-    
-    if (window.scrollY > 50) {
-      // Scrolled state
-      header.classList.add('py-2', 'shadow-lg');
-      logoContainer.classList.remove('mx-auto');
-      headerLogo.classList.remove('hidden'); // Show logo when scrolled
-      headerTitle.classList.add('hidden');
-      navLinks.classList.add('justify-end');
-    } else {
-      // Initial state
-      header.classList.remove('py-2', 'shadow-lg');
-      logoContainer.classList.add('mx-auto');
-      headerLogo.classList.add('hidden'); // Hide logo when at top
-      headerTitle.classList.remove('hidden');
-      navLinks.classList.remove('justify-end');
+
+  if (siteNavigation && mobileMenuToggle && closeMenu && mobileNav) {
+    function setMenuOpen(open, restoreFocus = true) {
+      mobileNav.classList.add('is-ready');
+      mobileNav.classList.toggle('is-open', open);
+      mobileNav.inert = !open;
+      mobileMenuToggle.setAttribute('aria-expanded', String(open));
+      if (open) closeMenu.focus();
+      else if (restoreFocus) mobileMenuToggle.focus();
     }
-  });
-  
-  // Update active nav link based on scroll position
-  window.addEventListener('scroll', function() {
-    const sections = document.querySelectorAll('section');
-    const navLinks = document.querySelectorAll('.nav-link');
-    
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop - 100;
-      const sectionHeight = section.clientHeight;
-      const scrollPosition = window.scrollY;
-      
-      if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-        const sectionId = section.getAttribute('id');
-        navLinks.forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${sectionId}` || link.getAttribute('href').endsWith(`#${sectionId}`)) {
-            link.classList.add('active');
-          }
-        });
-      }
+
+    mobileMenuToggle.addEventListener('click', () => setMenuOpen(true));
+    closeMenu.addEventListener('click', () => setMenuOpen(false));
+    mobileNav.addEventListener('keydown', event => {
+      if (event.key === 'Escape') setMenuOpen(false);
     });
-  });
-  
-  // Call reveal animations
+    mobileNav.addEventListener('click', event => {
+      if (event.target.closest('a[href]')) setMenuOpen(false, false);
+    });
+    const desktop = window.matchMedia('(min-width: 768px)');
+    desktop.addEventListener('change', event => {
+      if (event.matches) setMenuOpen(false, false);
+    });
+  }
+
+  if (header) {
+    const logoContainer = header.querySelector('.logo-container');
+    const headerLogo = header.querySelector('.header-logo');
+    const headerTitle = header.querySelector('.header-title');
+    const navLinks = header.querySelector('.nav-links');
+
+    function updateHeader() {
+      const scrolled = window.scrollY > 50;
+      header.classList.toggle('py-2', scrolled);
+      header.classList.toggle('shadow-lg', scrolled);
+      logoContainer.classList.toggle('mx-auto', !scrolled);
+      headerLogo.classList.toggle('hidden', !scrolled);
+      headerTitle.classList.toggle('hidden', scrolled);
+      navLinks.classList.toggle('justify-end', scrolled);
+    }
+
+    if (siteNavigation) updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+  }
+
+  // The archived single-page site still uses Tailwind and in-page links.
+  if (!siteNavigation) {
+    mobileMenuToggle?.addEventListener('click', () => mobileNav?.classList.remove('translate-x-full'));
+    closeMenu?.addEventListener('click', () => mobileNav?.classList.add('translate-x-full'));
+
+    // Update active nav link based on scroll position
+    window.addEventListener('scroll', function() {
+      const sections = document.querySelectorAll('section');
+      const navLinks = document.querySelectorAll('.nav-link');
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 100;
+        const sectionHeight = section.clientHeight;
+        const scrollPosition = window.scrollY;
+
+        if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+          const sectionId = section.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${sectionId}` || link.getAttribute('href').endsWith(`#${sectionId}`)) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    });
+  }
+
   revealOnScroll();
 });

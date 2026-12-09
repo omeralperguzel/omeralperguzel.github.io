@@ -3,7 +3,7 @@
   <head>
     <!-- Page setup -->
     <meta charset="utf-8">
-    <title>Ömer Alper Güzel</title>
+    <title>Ana Sayfa - Ömer Alper Güzel</title>
     <meta name="description" content="Ömer Alper Güzel internet sayfası">
     <meta name="author" content="Ömer Alper Güzel">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
@@ -15,6 +15,9 @@
     <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700&display=swap" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
    
+    <link rel="stylesheet" href="navigation.css">
+    <script src="translations.js" defer></script>
+    <script src="language.js" defer></script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -155,22 +158,6 @@
         }
       }
 
-      .nav-link {
-        position: relative;
-      }
-      .nav-link::after {
-        content: '';
-        position: absolute;
-        width: 0;
-        height: 2px;
-        bottom: -4px;
-        left: 0;
-        background-color: #06D6A0;
-        transition: width 0.3s ease-in-out;
-      }
-      .nav-link:hover::after, .nav-link.active::after {
-        width: 100%;
-      }
       #pageLoader {
           position: fixed;
           top: 0;
@@ -220,14 +207,14 @@
     </div>
     
     <!-- Mobile Navigation Toggle -->
-    <div id="mobileMenuToggle" class="fixed top-4 right-4 z-50 md:hidden bg-dark/80 p-2 rounded-full shadow-lg">
+    <button id="mobileMenuToggle" type="button" aria-label="Menüyü aç" aria-controls="mobileNav" aria-expanded="false">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
       </svg>
-    </div>
+    </button>
 
     <!-- Header -->
-    <header class="fixed w-full bg-dark/80 backdrop-blur-md z-40 transition-all duration-300">
+    <header class="site-header fixed w-full bg-dark/80 backdrop-blur-md z-40 transition-all duration-300">
       <div class="container mx-auto px-4 py-4">
         <div class="flex justify-between items-center header-content">
           <!-- Logo container will adjust based on scroll -->
@@ -237,16 +224,16 @@
           </div>
           
           <!-- Desktop Navigation -->
-          <nav id="desktopNav" class="hidden md:block">
-            <ul class="flex space-x-6 nav-links">
-              <li><a href="index.html" class="nav-link text-white hover:text-accent transition-colors duration-300 active" aria-current="page">Ana Sayfa</a></li>
+          <nav id="desktopNav" aria-label="Ana menü">
+            <ul class="nav-links">
+              <li><a href="index.html" class="nav-link text-white hover:text-accent transition-colors duration-300" aria-current="page">Ana Sayfa</a></li>
               <li><a href="pages/about.html" class="nav-link text-white hover:text-accent transition-colors duration-300">Hakkımda</a></li>
               <li><a href="pages/codeproject.html" class="nav-link text-white hover:text-accent transition-colors duration-300">Yazılım</a></li>
               <li><a href="pages/design.html" class="nav-link text-white hover:text-accent transition-colors duration-300">Tasarım</a></li>
               <li><a href="pages/drawing.html" class="nav-link text-white hover:text-accent transition-colors duration-300">Çizim</a></li>
               <li><a href="pages/certificates.html" class="nav-link text-white hover:text-accent transition-colors duration-300">Sertifikalar</a></li>
-              <li>
-                <button id="themeToggle" class="flex items-center justify-center ml-2 p-2 rounded-full hover:bg-dark/30 transition-colors duration-300">
+              <li class="nav-settings">
+                <button id="themeToggle" type="button" aria-label="Temayı değiştir">
                   <!-- Sun icon for dark mode (initially visible) -->
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sun-icon" viewBox="0 0 20 20" fill="currentColor">
                     <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" />
@@ -256,6 +243,7 @@
                     <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
                   </svg>
                 </button>
+                <button type="button" class="language-toggle" aria-label="İngilizceye geç" lang="en">EN</button>
               </li>
             </ul>
           </nav>
@@ -264,10 +252,10 @@
     </header>
 
     <!-- Mobile Navigation -->
-    <nav id="mobileNav" class="fixed top-0 right-0 w-64 h-screen bg-dark/95 backdrop-blur-md z-50 transform translate-x-full transition-transform duration-300">
+    <nav id="mobileNav" aria-label="Mobil menü" inert>
       <div class="p-6">
         <div class="flex justify-end mb-8">
-          <button id="closeMenu" class="text-white">
+          <button id="closeMenu" type="button" aria-label="Menüyü kapat">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -278,12 +266,25 @@
           <img src="logo2.png" alt="Logo" class="w-16 h-24"> <!-- Updated to 2:3 ratio -->
         </div>
         <ul class="space-y-4">
-          <li><a href="index.html" class="block py-2 text-white hover:text-accent transition-colors duration-300">Ana Sayfa</a></li>
+          <li><a href="index.html" class="block py-2 text-white hover:text-accent transition-colors duration-300" aria-current="page">Ana Sayfa</a></li>
           <li><a href="pages/about.html" class="block py-2 text-white hover:text-accent transition-colors duration-300">Hakkımda</a></li>
           <li><a href="pages/codeproject.html" class="block py-2 text-white hover:text-accent transition-colors duration-300">Yazılım</a></li>
           <li><a href="pages/design.html" class="block py-2 text-white hover:text-accent transition-colors duration-300">Tasarım</a></li>
           <li><a href="pages/drawing.html" class="block py-2 text-white hover:text-accent transition-colors duration-300">Çizim</a></li>
           <li><a href="pages/certificates.html" class="block py-2 text-white hover:text-accent transition-colors duration-300">Sertifikalar</a></li>
+          <li class="nav-settings">
+            <button id="mobileThemeToggle" type="button" aria-label="Temayı değiştir">
+              <!-- Sun icon for dark mode (initially visible) -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sun-icon" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" />
+              </svg>
+              <!-- Moon icon for light mode (initially hidden) -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 moon-icon hidden" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+              </svg>
+            </button>
+            <button type="button" class="language-toggle" aria-label="İngilizceye geç" lang="en">EN</button>
+          </li>
         </ul>
       </div>
     </nav>
@@ -318,8 +319,8 @@
             <a href="pages/codeproject.html" class="block h-full">
               <div class="flex flex-col justify-between h-full">
                 <div class="icon-container relative w-18 h-18 self-start">
-                  <img src="homepage/icons8-code-100.png" alt="Code" class="static-icon w-18 h-18 absolute top-0 left-0">
-                  <img src="homepage/icons8-code.gif" alt="Code Animated" class="animated-icon w-18 h-18 absolute top-0 left-0">
+                  <img src="homepage/icons8-code-100.png" alt="" class="static-icon w-18 h-18 absolute top-0 left-0">
+                  <img src="homepage/icons8-code.gif" alt="" class="animated-icon w-18 h-18 absolute top-0 left-0">
                 </div>
                 <div class="mt-4">
                   <h3 class="text-4xl font-semibold text-accent mb-4">Yazılım</h3>
@@ -334,8 +335,8 @@
             <a href="pages/design.html" class="block h-full">
               <div class="flex flex-col justify-between h-full">
                 <div class="icon-container relative w-18 h-18 self-start">
-                  <img src="homepage/icons8-design-100.png" alt="Design" class="static-icon w-18 h-18 absolute top-0 left-0">
-                  <img src="homepage/icons8-design.gif" alt="Design Animated" class="animated-icon w-18 h-18 absolute top-0 left-0">
+                  <img src="homepage/icons8-design-100.png" alt="" class="static-icon w-18 h-18 absolute top-0 left-0">
+                  <img src="homepage/icons8-design.gif" alt="" class="animated-icon w-18 h-18 absolute top-0 left-0">
                 </div>
                 <div class="mt-4">
                   <h3 class="text-4xl font-semibold text-primary mb-4">Tasarım</h3>
@@ -350,8 +351,8 @@
             <a href="pages/drawing.html" class="block h-full">
               <div class="flex flex-col justify-between h-full">
                 <div class="icon-container relative w-18 h-18 self-start">
-                  <img src="homepage/icons8-illustrator-100.png" alt="Draw" class="static-icon w-18 h-18 absolute top-0 left-0">
-                  <img src="homepage/icons8-illustrator.gif" alt="Draw Animated" class="animated-icon w-18 h-18 absolute top-0 left-0">
+                  <img src="homepage/icons8-illustrator-100.png" alt="" class="static-icon w-18 h-18 absolute top-0 left-0">
+                  <img src="homepage/icons8-illustrator.gif" alt="" class="animated-icon w-18 h-18 absolute top-0 left-0">
                 </div>
                 <div class="mt-4">
                   <h3 class="text-4xl font-semibold text-info mb-4">Çizim</h3>
@@ -406,90 +407,14 @@
     <!-- Scripts -->
     <script src="script.js"></script>
     <script>
-      // Page loader
-      window.addEventListener('load', function() {
-        setTimeout(function() {
-          document.getElementById('pageLoader').style.opacity = '0';
-          setTimeout(function() {
-            document.getElementById('pageLoader').style.display = 'none';
-          }, 300);
-        }, 500);
-        
-        // Make sure a page is loaded on initial page load
-        if (!location.hash) {
-          location.hash = '#home';
-        }
-        
-        // Apply the saved theme on page load
-        const savedTheme = localStorage.getItem('theme') || 'dark'; // Default to dark theme
-        document.documentElement.setAttribute('data-theme', savedTheme);
-        
-        // Update theme icons based on the saved theme
-        const themeToggleBtn = document.getElementById('themeToggle');
-        const sunIcon = document.querySelector('.sun-icon');
-        const moonIcon = document.querySelector('.moon-icon');
-        
-        if (themeToggleBtn && (sunIcon || moonIcon)) {
-          if (savedTheme === 'light') {
-            sunIcon.classList.add('hidden');
-            moonIcon.classList.remove('hidden');
-          } else {
-            sunIcon.classList.remove('hidden');
-            moonIcon.classList.add('hidden');
-          }
-        }
-        
-        // Initialize background vectors
-        initBackgroundVectors();
-      });
-      
-      // Initialize AOS
-      AOS.init({
-        duration: 800,
-        once: true
-      });
-      
-      // Mobile menu toggle
-      document.getElementById('mobileMenuToggle').addEventListener('click', function() {
-        document.getElementById('mobileNav').classList.remove('translate-x-full');
-      });
-      
-      document.getElementById('closeMenu').addEventListener('click', function() {
-        document.getElementById('mobileNav').classList.add('translate-x-full');
-      });
-      
-      // Navbar scroll effect
-      window.addEventListener('scroll', function() {
-        const header = document.querySelector('header');
-        const logoContainer = document.querySelector('.logo-container');
-        const headerLogo = document.querySelector('.header-logo');
-        const headerTitle = document.querySelector('.header-title');
-        const navLinks = document.querySelector('.nav-links');
-        
-        if (window.scrollY > 50) {
-          // Scrolled state
-          header.classList.add('py-2', 'shadow-lg');
-          logoContainer.classList.remove('mx-auto');
-          headerLogo.classList.remove('hidden'); // Show logo when scrolled
-          headerTitle.classList.add('hidden');
-          navLinks.classList.add('justify-end');
-        } else {
-          // Initial state
-          header.classList.remove('py-2', 'shadow-lg');
-          logoContainer.classList.add('mx-auto');
-          headerLogo.classList.add('hidden'); // Hide logo when at top
-          headerTitle.classList.remove('hidden');
-          navLinks.classList.remove('justify-end');
-        }
-      });
-      
+      window.addEventListener('load', initBackgroundVectors);
+
       // Background Vectors Animation
       function initBackgroundVectors() {
         const canvas = document.getElementById('background-canvas');
         if (!canvas) return;
         
         const ctx = canvas.getContext('2d');
-        const isDarkTheme = document.documentElement.getAttribute('data-theme') !== 'light';
         
         // Set canvas dimensions
         const resizeCanvas = () => {
@@ -570,13 +495,6 @@
         
         animate();
         
-        // Update colors when theme changes
-        const themeToggleBtn = document.getElementById('themeToggle');
-        if (themeToggleBtn) {
-          themeToggleBtn.addEventListener('click', () => {
-            // Colors will update in the next animation frame
-          });
-        }
       }
     </script>
   </body>

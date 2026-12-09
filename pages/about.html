@@ -15,6 +15,9 @@
     <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700&display=swap" rel="stylesheet" type="text/css">
     <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
    
+    <link rel="stylesheet" href="../navigation.css">
+    <script src="../translations.js" defer></script>
+    <script src="../language.js" defer></script>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -47,6 +50,9 @@
     <style>
       #yongatek {
         scroll-margin-top: 92px;
+      }
+      [data-theme="light"] #resume {
+        background-color: var(--color-card-bg);
       }
       .organization-row {
         display: grid;
@@ -97,14 +103,14 @@
     </div>
     
     <!-- Mobile Navigation Toggle -->
-    <div id="mobileMenuToggle" class="fixed top-4 right-4 z-50 md:hidden bg-dark/80 p-2 rounded-full shadow-lg">
+    <button id="mobileMenuToggle" type="button" aria-label="Menüyü aç" aria-controls="mobileNav" aria-expanded="false">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
       </svg>
-    </div>
+    </button>
     
     <!-- Header -->
-    <header class="fixed w-full bg-dark/80 backdrop-blur-md z-40 transition-all duration-300">
+    <header class="site-header fixed w-full bg-dark/80 backdrop-blur-md z-40 transition-all duration-300">
       <div class="container mx-auto px-4 py-4">
         <div class="flex justify-between items-center header-content">
           <!-- Logo container will adjust based on scroll -->
@@ -116,16 +122,16 @@
           </div>
           
           <!-- Desktop Navigation -->
-          <nav id="desktopNav" class="hidden md:block">
-            <ul class="flex space-x-6 nav-links">
+          <nav id="desktopNav" aria-label="Ana menü">
+            <ul class="nav-links">
               <li><a href="../index.html" class="nav-link text-white hover:text-accent transition-colors duration-300">Ana Sayfa</a></li>
-              <li><a href="about.html" class="nav-link text-white hover:text-accent transition-colors duration-300 active">Hakkımda</a></li>
+              <li><a href="about.html" class="nav-link text-white hover:text-accent transition-colors duration-300" aria-current="page">Hakkımda</a></li>
               <li><a href="codeproject.html" class="nav-link text-white hover:text-accent transition-colors duration-300">Yazılım</a></li>
               <li><a href="design.html" class="nav-link text-white hover:text-accent transition-colors duration-300">Tasarım</a></li>
               <li><a href="drawing.html" class="nav-link text-white hover:text-accent transition-colors duration-300">Çizim</a></li>
               <li><a href="certificates.html" class="nav-link text-white hover:text-accent transition-colors duration-300">Sertifikalar</a></li>
-              <li>
-                <button id="themeToggle" class="flex items-center justify-center ml-2 p-2 rounded-full hover:bg-dark/30 transition-colors duration-300">
+              <li class="nav-settings">
+                <button id="themeToggle" type="button" aria-label="Temayı değiştir">
                   <!-- Sun icon for dark mode (initially visible) -->
                   <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sun-icon" viewBox="0 0 20 20" fill="currentColor">
                     <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" />
@@ -135,6 +141,7 @@
                     <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
                   </svg>
                 </button>
+                <button type="button" class="language-toggle" aria-label="İngilizceye geç" lang="en">EN</button>
               </li>
             </ul>
           </nav>
@@ -143,10 +150,10 @@
     </header>
 
     <!-- Mobile Navigation -->
-    <nav id="mobileNav" class="fixed top-0 right-0 w-64 h-screen bg-dark/95 backdrop-blur-md z-50 transform translate-x-full transition-transform duration-300">
+    <nav id="mobileNav" aria-label="Mobil menü" inert>
       <div class="p-6">
         <div class="flex justify-end mb-8">
-          <button id="closeMenu" class="text-white">
+          <button id="closeMenu" type="button" aria-label="Menüyü kapat">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -158,13 +165,13 @@
         </div>
         <ul class="space-y-4">
           <li><a href="../index.html" class="block py-2 text-white hover:text-accent transition-colors duration-300">Ana Sayfa</a></li>
-          <li><a href="about.html" class="block py-2 text-white hover:text-accent transition-colors duration-300">Hakkımda</a></li>
+          <li><a href="about.html" class="block py-2 text-white hover:text-accent transition-colors duration-300" aria-current="page">Hakkımda</a></li>
           <li><a href="codeproject.html" class="block py-2 text-white hover:text-accent transition-colors duration-300">Yazılım</a></li>
           <li><a href="design.html" class="block py-2 text-white hover:text-accent transition-colors duration-300">Tasarım</a></li>
           <li><a href="drawing.html" class="block py-2 text-white hover:text-accent transition-colors duration-300">Çizim</a></li>
           <li><a href="certificates.html" class="block py-2 text-white hover:text-accent transition-colors duration-300">Sertifikalar</a></li>
-          <li class="mt-4 flex justify-center">
-            <button id="mobileThemeToggle" class="flex items-center justify-center p-2 rounded-full hover:bg-dark/30 transition-colors duration-300">
+          <li class="nav-settings">
+            <button id="mobileThemeToggle" type="button" aria-label="Temayı değiştir">
               <!-- Sun icon for dark mode (initially visible) -->
               <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 sun-icon" viewBox="0 0 20 20" fill="currentColor">
                 <path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd" />
@@ -174,6 +181,7 @@
                 <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
               </svg>
             </button>
+            <button type="button" class="language-toggle" aria-label="İngilizceye geç" lang="en">EN</button>
           </li>
         </ul>
       </div>
@@ -407,83 +415,5 @@
     
     <!-- Scripts -->
     <script src="../script.js"></script>
-    <script>
-      // Navbar scroll effect with layout change
-      window.addEventListener('scroll', function() {
-        const header = document.querySelector('header');
-        const logoContainer = document.querySelector('.logo-container');
-        const headerLogo = document.querySelector('.header-logo');
-        const headerTitle = document.querySelector('.header-title');
-        const navLinks = document.querySelector('.nav-links');
-        
-        if (window.scrollY > 50) {
-          // Scrolled state
-          header.classList.add('py-2', 'shadow-lg');
-          logoContainer.classList.remove('mx-auto');
-          headerLogo.classList.remove('hidden'); // Show logo when scrolled
-          headerTitle.classList.add('hidden');
-          navLinks.classList.add('justify-end');
-        } else {
-          // Initial state
-          header.classList.remove('py-2', 'shadow-lg');
-          logoContainer.classList.add('mx-auto');
-          headerLogo.classList.add('hidden'); // Hide logo when at top
-          headerTitle.classList.remove('hidden');
-          navLinks.classList.remove('justify-end');
-        }
-      });
-      
-      // Simple page-specific theme content updater
-      function updateAboutPageThemeContent() {
-        // Get current theme
-        const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
-        console.log("Updating about page content for theme:", currentTheme);
-        
-        // Target all text elements in the about and resume sections
-        const textElements = document.querySelectorAll('.text-white, .text-center, h2, h3, p, .max-w-5xl p, .max-w-5xl h3, a:not(.text-accent)');
-        
-        // Target all background elements that need updating
-        const bgElements = document.querySelectorAll('.bg-dark\\/30, .bg-dark\\/20, .bg-dark\\/50');
-        
-        // Update text colors
-        textElements.forEach(element => {
-          if (currentTheme === 'light') {
-            element.style.color = 'var(--color-text)';
-          } else {
-            element.style.color = '';
-          }
-        });
-        
-        // Update background elements
-        bgElements.forEach(element => {
-          if (currentTheme === 'light') {
-            element.style.backgroundColor = 'var(--color-card-bg)';
-          } else {
-            element.style.backgroundColor = '';
-          }
-        });
-      }
-      
-      // Add event listener to the document to detect theme changes
-      document.addEventListener('DOMContentLoaded', function() {
-        // Initial update based on current theme
-        updateAboutPageThemeContent();
-        
-        // Add a mutation observer to detect theme attribute changes
-        const observer = new MutationObserver(function(mutations) {
-          mutations.forEach(function(mutation) {
-            if (mutation.attributeName === 'data-theme') {
-              updateAboutPageThemeContent();
-            }
-          });
-        });
-        
-        // Start observing document element for theme changes
-        observer.observe(document.documentElement, {
-          attributes: true,
-          attributeFilter: ['data-theme']
-        });
-      });
-    </script>
 </body>
 </html>
