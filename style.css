@@ -15,6 +15,10 @@
   --color-text: #FFFFFF;       /* White text */
   --color-text-secondary: #E2E8F0; /* Light gray text */
   --color-card-bg: rgba(26, 32, 44, 0.3); /* Dark card background */
+  --color-card-surface: #303B4D;
+  --color-card-border: #465467;
+  --color-card-border-hover: #627186;
+  --color-card-media: #242E3E;
   --color-header-bg: rgba(26, 32, 44, 0.8); /* Dark header background */
   --color-scrollbar-track: #1A202C;
   --color-scrollbar-thumb: #38B2AC;
@@ -34,6 +38,10 @@
   --color-text: #1A202C;       /* Dark text */
   --color-text-secondary: #4A5568; /* Secondary dark text */
   --color-card-bg: rgba(226, 232, 240, 0.7); /* Light card background */
+  --color-card-surface: #FDFBF7;
+  --color-card-border: #CECFD1;
+  --color-card-border-hover: #A3AEB9;
+  --color-card-media: #EFEDE8;
   --color-header-bg: rgba(237, 242, 247, 0.8); /* Light header background */
   --color-scrollbar-track: #E2E8F0;
   --color-scrollbar-thumb: #319795;
@@ -235,6 +243,49 @@ blockquote p:last-child {
 .hover-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 25px rgba(6, 214, 160, 0.2);
+}
+
+/* Shared card styling aligned with the software project cards */
+.portfolio-card,
+#certificates [data-tags],
+#drawing .drawing-grid > div {
+  border: 1px solid var(--color-card-border);
+  border-radius: 12px;
+  background-color: var(--color-card-surface);
+  color: var(--color-text);
+  box-shadow: none;
+  transform: none;
+  backdrop-filter: none;
+  transition: border-color 180ms ease;
+}
+
+#certificates [data-tags] :is(h3, h4, h5) {
+  color: var(--color-text);
+}
+
+#certificates [data-tags] .text-gray-300 {
+  color: var(--color-text-secondary);
+}
+
+#certificates [data-tags] > div > :first-child,
+#drawing .drawing-grid > div > a {
+  background-color: var(--color-card-media);
+}
+
+@media (hover: hover) {
+  .portfolio-card:hover,
+  #certificates [data-tags]:hover,
+  #drawing .drawing-grid > div:hover {
+    border-color: var(--color-card-border-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-card,
+  #certificates [data-tags],
+  #drawing .drawing-grid > div {
+    transition: none;
+  }
 }
 
 /* Animations */
